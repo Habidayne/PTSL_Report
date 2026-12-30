@@ -23,13 +23,13 @@ Trong Hình~\ref{fig:ch6-outlier12d}(a), điểm~A tách khỏi cụm trên tr�
         \caption{Xét đồng thời hai biến}
         \label{fig:ch6-out2d}
     \end{subfigure}
-    \caption[Minh họa ngoại lai trong không gian một chiều và hai chiều \cite{JW}.]{Hai cách phát hiện ngoại lai trên cùng tập điểm, phỏng theo \cite[Hình~4.10]{JW}.}
+    \caption[Minh họa ngoại lai trong không gian một chiều và hai chiều \cite{JW}.]{Hai cách phát hiện ngoại lai trên cùng tập điểm, phỏng theo \cite[Fig.~4.10]{JW}.}
     \label{fig:ch6-outlier12d}
 \end{figure}
 
 Ở Hình~\ref{fig:ch6-outlier12d}(b), $x_2$ thường tăng theo $x_1$. Điểm~B lại có $x_1$ khá lớn và $x_2$ thấp. Sự kết hợp này khiến B nằm xa xu hướng chung.
 
-Với $p$ biến, ta cần xem tới $p(p-1)/2$ biểu đồ phân tán. Để xét đồng thời cả $p$ biến khi $\mathbf{S}$ khả nghịch, ta dùng bình phương khoảng cách Mahalanobis \cite{Mahalanobis} theo công thức
+Với $p$ biến, ta cần xem tới $p(p-1)/2$ biểu đồ phân tán. Để xét đồng thời cả $p$ biến khi $\mathbf{S}$ khả nghịch, ta dùng bình phương khoảng cách thống kê \cite{Mahalanobis} theo công thức
 \begin{equation}\label{eq:ch6-dj2}
     d_j^2 = (\mathbf{x}_j - \overline{\mathbf{x}})' \mathbf{S}^{-1} (\mathbf{x}_j - \overline{\mathbf{x}}), \qquad j = 1, \ldots, n.
 \end{equation}
@@ -56,7 +56,7 @@ Quy trình phát hiện ngoại lai gồm bốn bước \cites{JW}[Sec.~8.1]{Haw
 Tương tự, theo xấp xỉ $\chi_p^2$, trong $100$ quan sát có thể có khoảng $5$ giá trị $d_j^2$ vượt phân vị trên $5\%$. Các mức $\alpha=0.01$ hoặc $0.005$ giúp tập trung vào những trường hợp cực đoan hơn. Cần kiểm tra nguyên nhân trước khi quyết định sửa hay loại một quan sát.
 
 \begin{example}[Phát hiện lỗi nhập liệu trong dữ liệu gỗ {\cite{JW}}]\label{ex:ch6-wood5}
-Trên mỗi tấm gỗ, nhóm nghiên cứu đo độ cứng bằng bốn cách và đo thêm độ bền kéo ($x_5$). Trong $112$ tấm gỗ, có hai giá trị chuẩn hóa vượt $4.5$ (Bảng~\ref{tab:ch6-wood5}). Đối chiếu với sổ ghi chép, nhóm nghiên cứu phát hiện hai lỗi nhập liệu và sửa $x_5$ từ $2791$ thành $1241$, $x_4$ từ $2746$ thành $1670$.
+Trên mỗi tấm gỗ, nhóm nghiên cứu đo độ cứng bằng bốn cách và đo thêm độ bền kéo ($x_5$). Trong $112$ tấm gỗ, có hai giá trị chuẩn hóa vượt $4.5$ (Table~\ref{tab:ch6-wood5}). Đối chiếu với sổ ghi chép, nhóm nghiên cứu phát hiện hai lỗi nhập liệu và sửa $x_5$ từ $2791$ thành $1241$, $x_4$ từ $2746$ thành $1670$.
 \end{example}
 
 \begin{table}[H]
@@ -127,13 +127,13 @@ Bảng~\ref{tab:ch6-ex415} gồm bốn phép đo độ cứng trên $30$ tấm g
 \end{tabular}
 \end{table}
 
-\noindent\textbf{Mẫu 16} có $d^2=16.85$, vượt ngưỡng $\chi_4^2(0.005)\approx14.86$, mặc dù bốn giá trị chuẩn hóa sau khi làm tròn đều nằm trong $[-1.4,1.3]$. \textbf{Mẫu 9} có $d^2=12.26$ và cả bốn phép đo đều cao hơn trung bình (Hình~\ref{fig:ch6-411}).
+\noindent\textbf{Mẫu 16} có $d^2=16.85$, vượt ngưỡng $\chi_4^2(0.005)\approx14.86$, mặc dù bốn giá trị chuẩn hóa sau khi làm tròn đều nằm trong $[-1.4,1.3]$. \textbf{Mẫu 9} có $d^2=12.26$ và cả bốn phép đo đều cao hơn trung bình (Fig.~\ref{fig:ch6-411}).
 
 \clearpage
-\begin{figure}[H]
+\begin{figure}
     \centering
     \includegraphics[width=\linewidth]{wood_scatter_4_11.png}
-    \caption[Biểu đồ phân tán dữ liệu độ cứng gỗ ($n=30$, $p=4$) \cite{JW}.]{Ma trận phân tán của bốn phép đo độ cứng trên $30$ tấm gỗ \cite[Bảng~4.4, Hình~4.11]{JW}. Trong mỗi ô ngoài đường chéo, trục ngang biểu diễn biến ở cột và trục dọc biểu diễn biến ở hàng.}
+    \caption[Biểu đồ phân tán dữ liệu độ cứng gỗ ($n=30$, $p=4$) \cite{JW}.]{Ma trận phân tán của bốn phép đo độ cứng trên $30$ tấm gỗ \cite[Table~4.4, Fig.~4.11]{JW}. Trong mỗi ô ngoài đường chéo, trục ngang biểu diễn biến ở cột và trục dọc biểu diễn biến ở hàng.}
     \label{fig:ch6-411}
 \end{figure}
 
@@ -141,13 +141,13 @@ Bảng~\ref{tab:ch6-ex415} gồm bốn phép đo độ cứng trên $30$ tấm g
 
 \noindent\textbf{Mẫu 9} nằm ở góc trên bên phải của cả $12$ ô phân tán. Riêng trên mặt phẳng $(x_3,x_4)$, điểm này nằm gần phần kéo dài của xu hướng chung nên dễ bị bỏ qua nếu chỉ xét độ lệch khỏi xu hướng. Các chuyên gia cho rằng tấm gỗ này có thể đặc biệt cứng và chắc \cite[Example~4.15]{JW}.
 
-Khi tạm bỏ hai mẫu để đối chiếu, các điểm còn lại trên đồ thị Chi bình phương trong giáo trình bám sát đường thẳng tham chiếu hơn \cite[Hình~4.9]{JW}.
+Khi tạm bỏ hai mẫu để đối chiếu, các điểm còn lại trên đồ thị Chi bình phương trong giáo trình bám sát đường thẳng tham chiếu hơn \cite[Fig.~4.9]{JW}.
 \end{example}
 
 \clearpage
 \begin{baitap}{4.40 (a) --- Dữ liệu vườn quốc gia \cite[Exercise~4.40]{JW}}\label{bt:440a}
 
-Xét diện tích $x_1$ và lượt khách $x_2$ của $15$ vườn quốc gia trong Bài tập~1.27. Các số liệu và đơn vị giữ nguyên theo \cite[Bảng~1.11]{JW}. Hãy nhận xét về các điểm có thể là ngoại lai trên biểu đồ phân tán của hai biến gốc.
+Xét diện tích $x_1$ và lượt khách $x_2$ của $15$ vườn quốc gia trong Bài tập~1.27. Các số liệu và đơn vị giữ nguyên theo \cite[Table~1.11]{JW}. Hãy nhận xét về các điểm có thể là ngoại lai trên biểu đồ phân tán của hai biến gốc.
 
 \noindent\textbf{Lời giải.} Trên Hình~\ref{fig:ch6-440orig}(a), Yellowstone có diện tích lớn nhất ($2219.8$), còn Great Smoky có lượng khách cao nhất ($9.19$ triệu lượt). Xét thêm Hình~\ref{fig:ch6-440orig}(b) để đánh giá đồng thời hai biến.
 
@@ -173,14 +173,14 @@ Xét diện tích $x_1$ và lượt khách $x_2$ của $15$ vườn quốc gia t
 Có $11/15$ vườn nằm trong vùng $x_1<1000$ và $x_2<5$. Grand Canyon ở gần nhóm này. \textbf{Great Smoky} và \textbf{Yellowstone} tách biệt rõ nhất. \textbf{Everglades} cũng đáng xem xét vì có diện tích lớn thứ hai ($1508.5$) nhưng chỉ đón $1.23$ triệu lượt khách.
 
 \clearpage
-\noindent\textbf{Đối chiếu bằng khoảng cách Mahalanobis.} Để kiểm tra nhận xét từ biểu đồ phân tán, ta thực hiện thêm Bước~3 và Bước~4. Từ $15$ cặp số liệu gốc, ta thu được trung bình và ma trận hiệp phương sai mẫu
+\noindent\textbf{Đối chiếu bằng khoảng cách thống kê.} Để kiểm tra nhận xét từ biểu đồ phân tán, ta thực hiện thêm Bước~3 và Bước~4. Từ $15$ cặp số liệu gốc, ta thu được trung bình và ma trận hiệp phương sai mẫu
 \[
     \overline{\mathbf{x}} \approx \begin{bmatrix} 562.0133 \\ 2.7433 \end{bmatrix}, \qquad
     \mathbf{S} \approx \begin{bmatrix} 424177.2998 & 228.4165 \\ 228.4165 & 4.1323 \end{bmatrix}.
 \]
 Bảng~\ref{tab:ch6-parks} liệt kê các quan sát theo thứ tự giảm dần của $d_j^2$. Tổng các bình phương khoảng cách thỏa mãn đẳng thức kiểm tra $\sum_{j=1}^{15}d_j^2=(n-1)p=28$.
 
-\begin{table}[H]
+\begin{table}
 \centering
 \caption{Dữ liệu $15$ vườn quốc gia và $d_j^2$ (giảm dần).}
 \label{tab:ch6-parks}
@@ -219,7 +219,7 @@ Giá trị $|z_{jk}|$ lớn nhất là $3.17$ ở biến lượt khách của Gr
 Chẳng hạn, Great Smoky có $d^2$ lớn nhất nên ứng với $j=15$. Khi đó $q_{15}=-2\ln(1-14.5/15)\approx6.802$. Điểm cần vẽ có tọa độ $(6.802,\,10.439)$.
 
 \clearpage
-\begin{figure}[H]
+\begin{figure}
     \centering
     \includegraphics[width=\linewidth]{bai440_chi2_orig.pdf}
     \caption[Đồ thị Chi bình phương dữ liệu gốc $15$ vườn quốc gia.]{Đồ thị Chi bình phương của $15$ vườn quốc gia. Các đường ngang nét đứt biểu diễn phân vị trên của $\chi_2^2$. Hai đoạn chấm dọc cho thấy độ lệch so với đường $y=x$ của hai điểm cuối.}
