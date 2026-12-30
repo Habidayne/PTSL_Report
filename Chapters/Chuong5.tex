@@ -124,7 +124,7 @@ Tiếp theo, sắp xếp tăng dần và tính $p_{(j)}$, $q_{(j)}$ để dựng
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.52\textwidth]{qqplot_docung_X1.pdf}
+    \includegraphics[width=0.6\textwidth]{qqplot_docung_X1.pdf}
     \caption{Đồ thị Q-Q của độ cứng $X_1$ ($n=30$) cùng đường tham chiếu $x=\overline{x}+sq$.}
     \label{fig:ch5-qqX1}
 \end{figure}
@@ -242,12 +242,13 @@ Các khoảng cách thỏa mãn đẳng thức $\sum_{j=1}^{30} d_j^2 = 116 = (n
 
 Sắp xếp $d_{(j)}^2$ tăng dần và đối chiếu với phân vị $\chi_4^2$ trong Bảng~\ref{tab:ch5-ex425sorted} cho đồ thị ở Hình~\ref{fig:ch5-chisq}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Bảng sắp xếp $d_{(j)}^2$ và đối chiếu phân vị $\chi_4^2$ lý thuyết ($n=30$, $p=4$).}
 \label{tab:ch5-ex425sorted}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.92}
 \begin{tabular}{ccrrr@{\qquad}ccrrr}
 \toprule
 \rowcolor{fami!8} $j$ & Tấm & $d_{(j)}^2$ & $p_{(j)}$ & $q_{c,4}(p_{(j)})$ & $j$ & Tấm & $d_{(j)}^2$ & $p_{(j)}$ & $q_{c,4}(p_{(j)})$ \\
@@ -271,13 +272,13 @@ Sắp xếp $d_{(j)}^2$ tăng dần và đối chiếu với phân vị $\chi_4^
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth]{dothi_chibinhphuong_docung.pdf}
+    \includegraphics[width=0.55\textwidth]{dothi_chibinhphuong_docung.pdf}
     \caption{Đồ thị Chi bình phương của bốn số đo độ cứng ($n=30$, $p=4$).}
     \label{fig:ch5-chisq}
 \end{figure}
-\FloatBarrier
+\FloatBarrier 
 
 Trên Hình~\ref{fig:ch5-chisq}, phần lớn các điểm nằm gần hoặc dưới đường $y=x$, nhưng các điểm ở đuôi trên tách lên phía trên đường này, rõ nhất là tấm $16$ ($d^2=16.8474$). Theo tiêu chí hỗ trợ $50\%$, có $17/30\approx 56.7\%$ quan sát thỏa mãn $d_j^2\le q_{c,4}(0.50)\approx 3.3567$, khá gần $50\%$. Tuy nhiên, tiêu chí này không phản ánh hành vi ở đuôi: có $3$ tấm (tấm $21$, $9$, $16$) vượt ngưỡng $\chi_4^2(0.05)=9.4877$, trong khi số kỳ vọng chỉ khoảng $30\times 0.05=1.5$. Các tấm $9$ và $16$ là những ứng viên ngoại lai rõ nhất, cần được kiểm tra lại.
 
