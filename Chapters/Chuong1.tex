@@ -24,7 +24,7 @@ Trước hết, ta nhắc lại một số kiến thức cơ bản trong xác su
 \begin{equation}\label{eq:ch1-normal1d}
     f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right), \qquad -\infty < x < +\infty.
 \end{equation}
-Đồ thị của hàm mật độ \eqref{eq:ch1-normal1d} có dạng hình chuông, đối xứng qua $x = \mu$, nên kỳ vọng, trung vị và mode đều trùng nhau tại $\mu$ (Hình~\ref{fig:ch1-normal1d}). Các xác suất nằm trong khoảng đối xứng quanh $\mu$ trong phạm vi $\pm \sigma$, $\pm 2\sigma$ và $\pm 3\sigma$ lần lượt là $68.27\%$, $95.45\%$ và $99.73\%$.
+Đồ thị của hàm mật độ \eqref{eq:ch1-normal1d} có dạng hình chuông, đối xứng qua $x = \mu$, nên kỳ vọng, trung vị và mode đều trùng nhau tại $\mu$ (Hình~\ref{fig:ch1-normal1d}). Các xác suất nằm trong khoảng đối xứng $\mu \pm \sigma$, $\mu \pm 2\sigma$ và $\mu \pm 3\sigma$ lần lượt là $68.27\%$, $95.45\%$ và $99.73\%$.
 
 \begin{figure}[htbp]
 \centering
@@ -657,7 +657,7 @@ Cố định điều kiện $\mathbf{X}_2 = \mathbf{x}_2$, ta có:
 \end{align*}
 \end{proof}
 
-Trong ứng dụng, Kết quả~\ref{res:4.6} là cơ sở cho bài toán hồi quy tuyến tính nhiều biến và dự báo: kỳ vọng có điều kiện $\boldsymbol{\mu}_{1\mid 2}$ chính là hàm hồi quy tuyến tính tối ưu của $\mathbf{X}_1$ theo $\mathbf{X}_2$, còn $\boldsymbol{\Sigma}_{11\mid 2}$ ma trận hiệp phương sai của sai số dự báo cho bộ ước lượng tối ưu theo sai số bình phương trung bình \cites[Sec.~2.5]{Anderson}[Sec.~3.5.3]{Hogg}.
+Trong ứng dụng, Kết quả~\ref{res:4.6} là cơ sở cho bài toán hồi quy tuyến tính nhiều biến và dự báo: kỳ vọng có điều kiện $\boldsymbol{\mu}_{1\mid 2}$ chính là hàm hồi quy tuyến tính tối ưu của $\mathbf{X}_1$ theo $\mathbf{X}_2$, còn $\boldsymbol{\Sigma}_{11\mid 2}$ là ma trận hiệp phương sai của sai số dự báo cho bộ ước lượng tối ưu theo sai số bình phương trung bình \cites[Sec.~2.5]{Anderson}[Sec.~3.5.3]{Hogg}.
 
 \begin{baitap}{4.5 \cite[Exercise~4.5]{JW}}\label{bt:45}
 Tìm các phân phối có điều kiện sau:
