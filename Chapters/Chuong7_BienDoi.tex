@@ -189,14 +189,16 @@ Xét dữ liệu về $n = 10$ chiếc ô tô đã qua sử dụng trong Bài t�
     \item Xác định bộ phép biến đổi đồng thời $\hat{\boldsymbol{\lambda}} = [\hat{\lambda}_1, \hat{\lambda}_2]'$ theo \eqref{eq:ch7-ellmulti} để dữ liệu xấp xỉ chuẩn hai chiều và so sánh với kết quả câu~\ref{bt:430a} và \ref{bt:430b}.
 \end{enumerate}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Dữ liệu tuổi xe $x_1$ (năm) và giá bán $x_2$ (nghìn USD) của $10$ ô tô đã qua sử dụng.}
+\caption{Tuổi xe và giá bán của $10$ ô tô đã qua sử dụng.}
 \label{tab:ch7-cars}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccccccc}
 \toprule
+\rowcolor{fami!8} Xe & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
 $x_1$ (năm) & 1 & 2 & 3 & 3 & 4 & 5 & 6 & 8 & 9 & 11 \\
 $x_2$ (nghìn USD) & 18.95 & 19.00 & 17.95 & 15.54 & 14.00 & 12.95 & 8.94 & 7.49 & 6.00 & 3.99 \\
 \bottomrule
@@ -205,178 +207,308 @@ $x_2$ (nghìn USD) & 18.95 & 19.00 & 17.95 & 15.54 & 14.00 & 12.95 & 8.94 & 7.49
 
 \noindent\textbf{Lời giải.}
 \begin{enumerate}[label=(\alph*)]
-    \item Cực đại hóa hàm $\ell_1(\lambda_1)$ theo \eqref{eq:ch7-ellk} cho biến tuổi xe $X_1$, ta chọn $\hat{\lambda}_1 = 0.38$. Tính giá trị biến đổi $y_j = (x_{j1}^{0.38} - 1)/0.38$ và phân vị chuẩn tắc lý thuyết $q_{(j)} = \Phi^{-1}((j-0.5)/10)$ để dựng đồ thị Q-Q (Hình~\ref{fig:ch7-430q1}). Các điểm nằm sát đường thẳng, cho thấy dữ liệu $X_1$ sau biến đổi đã về gần phân phối chuẩn.
+    \item Thay số vào công thức \eqref{eq:ch7-ellk} để tìm $\hat{\lambda}_1$
 
-    \begin{figure}[htbp]
+    \[
+        \ell(\lambda_1) = -\frac{n}{2} \ln \left[ \frac{1}{n} \sum_{j=1}^{n} \left( x_{j1}^{(\lambda_1)} - \overline{x_1^{(\lambda_1)}} \right)^2 \right] + (\lambda_1 - 1) \sum_{j=1}^{n} \ln(x_{j1})
+    \]
+
+    Với $n = 10$ và $\displaystyle\sum_{j=1}^{10} \ln(x_{j1}) \approx 14.35$:
+    \[
+        \ell(\lambda_1) = -5 \ln\left( s_{11}(\lambda_1) \right) + 14.35(\lambda_1 - 1)
+    \]
+
+    Điểm cực đại đạt được tại $\hat{\lambda}_1 \approx 0.37$.
+
+    Sắp xếp $x_1$ tăng dần, tính dữ liệu biến đổi $y_j = \dfrac{x_{j1}^{0.37} - 1}{0.37}$ làm trục tung và phân vị chuẩn lý thuyết $q_j = \Phi^{-1}\left(\dfrac{j - 0.5}{10}\right)$ làm trục hoành:
+
+    \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{cccc}
+    \toprule
+    \rowcolor{fami!8}
+    $x_1$ & $q_j = \Phi^{-1}\left(\dfrac{j - 0.5}{10}\right)$ & $y_j = \dfrac{x_{j1}^{0.37} - 1}{0.37}$ & Tọa độ \rule[-14pt]{0pt}{34pt}\\
+    \midrule
+    1  & $-1.64$ & 0.00 & $(-1.64, 0.00)$ \\
+    2  & $-1.04$ & 0.79 & $(-1.04, 0.79)$ \\
+    3  & $-0.67$ & 1.36 & $(-0.67, 1.36)$ \\
+    3  & $-0.39$ & 1.36 & $(-0.39, 1.36)$ \\
+    4  & $-0.13$ & 1.81 & $(-0.13, 1.81)$ \\
+    5  &  0.13   & 2.20 & $(0.13, 2.20)$ \\
+    6  &  0.39   & 2.54 & $(0.39, 2.54)$ \\
+    8  &  0.67   & 3.13 & $(0.67, 3.13)$ \\
+    9  &  1.04   & 3.39 & $(1.04, 3.39)$ \\
+    11 &  1.64   & 3.87 & $(1.64, 3.87)$ \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+
+    Đường thẳng tham chiếu (Trendline): $y = 1.22q + 2.05$
+
+    \begin{figure}[H]
         \centering
-        \includegraphics[width=0.48\textwidth]{bai430_qq_lambda1.png}
-        \caption{Đồ thị Q-Q của biến tuổi xe $X_1$ sau biến đổi với $\lambda_1 = 0.38$.}
+        \includegraphics[width=0.94\linewidth]{bai430_qq_lambda1.png}
+        \caption{Đồ thị Q-Q của tuổi xe sau biến đổi Box--Cox.}
         \label{fig:ch7-430q1}
     \end{figure}
 
-    \item Tương tự, cực đại hóa $\ell_2(\lambda_2)$ cho biến giá bán $X_2$ thu được $\hat{\lambda}_2 = 1.25$. Bảng~\ref{tab:ch7-430q2} liệt kê tọa độ Q-Q $(q_{(j)}, y_{(j)})$ và Hình~\ref{fig:ch7-430q2} biểu diễn đồ thị Q-Q tương ứng. Các điểm bám khá sát đường thẳng tham chiếu, chứng tỏ phân phối biên của $X_2$ sau biến đổi phù hợp với giả thiết chuẩn.
+    \item Thay số vào công thức \eqref{eq:ch7-ellk} để tìm $\hat{\lambda}_2$
 
-    \begin{table}[htbp]
-    \centering
-    \caption{Tọa độ các điểm trên đồ thị Q-Q của biến giá bán $X_2$ sau biến đổi ($\lambda_2 = 1.25$).}
-    \label{tab:ch7-430q2}
+    Với $n = 10$ và $\displaystyle\sum_{j=1}^{10} \ln(x_{j2}) \approx 24.10$:
+    \[
+        \ell(\lambda_2) = -5 \ln\left( s_{22}(\lambda_2) \right) + 24.10(\lambda_2 - 1)
+    \]
+
+    Điểm cực đại đạt được tại $\hat{\lambda}_2 \approx 0.94$.
+
+    Sắp xếp $x_2$ tăng dần, tính $y_j = \dfrac{x_{j2}^{0.94} - 1}{0.94}$ (trục tung) và ghép với $q_j$ (trục hoành):
+
+    \begin{center}
     \small
-    \begin{tabular}{crr@{\qquad}crr}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{cccc}
     \toprule
-    \rowcolor{fami!8} Điểm & $q_{(j)}$ & $y_{(j)}$ & Điểm & $q_{(j)}$ & $y_{(j)}$ \\
+    \rowcolor{fami!8}
+    $x_2$ & $q_j = \Phi^{-1}\left(\dfrac{j - 0.5}{10}\right)$ & $y_j = \dfrac{x_{j2}^{0.94} - 1}{0.94}$ & Tọa độ \rule[-14pt]{0pt}{34pt}\\
     \midrule
-    A & $-1.64$ & $3.71$  & F & $0.13$ & $20.40$ \\
-    B & $-1.04$ & $6.71$  & G & $0.39$ & $23.25$ \\
-    C & $-0.67$ & $9.07$  & H & $0.67$ & $27.83$ \\
-    D & $-0.39$ & $11.46$ & I & $1.04$ & $29.77$ \\
-    E & $-0.13$ & $18.49$ & J & $1.64$ & $29.87$ \\
+    3.99  & $-1.64$ & 2.83 & $(-1.64, 2.83)$ \\
+    6.00  & $-1.04$ & 4.65 & $(-1.04, 4.65)$ \\
+    7.49  & $-0.67$ & 5.97 & $(-0.67, 5.97)$ \\
+    8.94  & $-0.39$ & 7.24 & $(-0.39, 7.24)$ \\
+    12.95 & $-0.13$ & 10.68 & $(-0.13, 10.68)$ \\
+    14.00 &  0.13   & 11.57 & $(0.13, 11.57)$ \\
+    15.54 &  0.39   & 12.87 & $(0.39, 12.87)$ \\
+    17.95 &  0.67   & 14.88 & $(0.67, 14.88)$ \\
+    18.95 &  1.04   & 15.71 & $(1.04, 15.71)$ \\
+    19.00 &  1.64   & 15.75 & $(1.64, 15.75)$ \\
     \bottomrule
     \end{tabular}
-    \end{table}
+    \end{center}
 
-    \begin{figure}[htbp]
+    Đường thẳng tham chiếu (Trendline): $y = 4.66q + 10.21$
+
+    \begin{figure}[H]
         \centering
-        \includegraphics[width=0.48\textwidth]{bai430_qq_lambda2.png}
-        \caption{Đồ thị Q-Q của biến giá bán $X_2$ sau biến đổi với $\lambda_2 = 1.25$.}
+        \includegraphics[width=0.94\linewidth]{bai430_qq_lambda2.png}
+        \caption{Đồ thị Q-Q của giá bán sau biến đổi Box--Cox.}
         \label{fig:ch7-430q2}
     \end{figure}
 
-    \item Cực đại hóa hàm hợp lý nhiều biến \eqref{eq:ch7-ellmulti} thu được cặp số mũ đồng thời $\hat{\boldsymbol{\lambda}} = [\hat{\lambda}_1, \hat{\lambda}_2]' \approx [0.22,\; 1.28]'$. Với cặp biến đổi này, vector trung bình mẫu, ma trận hiệp phương sai mẫu và ma trận nghịch đảo của dữ liệu biến đổi lần lượt là:
-    \begin{align*}
-        \overline{\mathbf{y}} &= \begin{bmatrix} 1.3873 \\ 24.1533 \end{bmatrix}, \qquad
-        \mathbf{S} = \begin{bmatrix} 0.0471 & -2.6620 \\ -2.6620 & 163.2642 \end{bmatrix}, \\
-        \mathbf{S}^{-1} &\approx \begin{bmatrix} 272.9933 & 4.4511 \\ 4.4511 & 0.0787 \end{bmatrix}.
-    \end{align*}
-    Tính $d_i^2 = (\mathbf{y}_i - \overline{\mathbf{y}})'\mathbf{S}^{-1}(\mathbf{y}_i - \overline{\mathbf{y}})$, sắp xếp tăng dần và đối chiếu phân vị $\chi_2^2$ tại $p_{(i)} = (i-0.5)/10$ (Bảng~\ref{tab:ch7-430chi2}, Hình~\ref{fig:ch7-430chi2}). Các điểm nằm gần đường $y = x$, và cặp đồng thời $[0.22,\; 1.28]'$ chỉ sai khác nhẹ so với cặp biên $[0.38,\; 1.25]'$.
+    \item Thay số vào công thức \eqref{eq:ch7-ellmulti} để tìm $\hat{\lambda} = [\hat{\lambda}_1, \hat{\lambda}_2]$
 
-    \begin{table}[htbp]
-    \centering
-    \caption{Khoảng cách $d_{(i)}^2$ và phân vị $\chi_2^2$ cho dữ liệu sau biến đổi đồng thời ($\hat{\boldsymbol{\lambda}} \approx [0.22,\; 1.28]'$).}
-    \label{tab:ch7-430chi2}
-    \small
-    \begin{tabular}{ccc@{\qquad}ccc}
-    \toprule
-    \rowcolor{fami!8} $i$ & $d_{(i)}^2$ & $q_{c,2}(p_{(i)})$ & $i$ & $d_{(i)}^2$ & $q_{c,2}(p_{(i)})$ \\
-    \midrule
-    1 & $0.1321$ & $0.1026$ & 6  & $1.3461$ & $1.5970$ \\
-    2 & $0.2808$ & $0.3250$ & 7  & $1.7273$ & $2.0996$ \\
-    3 & $0.5377$ & $0.5754$ & 8  & $2.1081$ & $2.7726$ \\
-    4 & $0.8477$ & $0.8616$ & 9  & $3.4532$ & $3.7942$ \\
-    5 & $1.0368$ & $1.1957$ & 10 & $6.5301$ & $5.9915$ \\
-    \bottomrule
-    \end{tabular}
+    \[
+        \ell(\lambda_1, \lambda_2) = -\frac{n}{2} \ln \big|S(\lambda_1, \lambda_2)\big| + (\lambda_1 - 1) \sum_{j=1}^{n} \ln(x_{j1}) + (\lambda_2 - 1) \sum_{j=1}^{n} \ln(x_{j2})
+    \]
+
+    Thay $n = 10$ và hai tổng logarit đã tính:
+    \[
+        \ell(\lambda_1, \lambda_2) = -5 \ln \big|S(\lambda_1, \lambda_2)\big| + 14.35(\lambda_1 - 1) + 24.10(\lambda_2 - 1)
+    \]
+
+    Điểm tối ưu:
+    \[
+        \hat{\lambda} = (\hat{\lambda}_1, \hat{\lambda}_2) \approx (1.27, 0.03)
+    \]
+
+    Tại điểm tối ưu này, vector trung bình mẫu và ma trận hiệp phương sai mẫu (chia $n - 1 = 9$) của dữ liệu sau biến đổi $y_j$ lần lượt là:
+    \[
+        \overline{y} \approx \begin{bmatrix} 6.02 \\ 2.51 \end{bmatrix}, \qquad
+        S \approx \begin{bmatrix} 27.19 & -2.99 \\ -2.99 & 0.33 \end{bmatrix}, \qquad
+        S^{-1} \approx \begin{bmatrix} 2.08 & 18.61 \\ 18.61 & 169.22 \end{bmatrix}
+    \]
+
+    Tính bình phương khoảng cách tổng quát $d_j^2 = (y_j - \overline{y})' S^{-1} (y_j - \overline{y})$ cho 10 quan sát, sắp xếp tăng dần để làm trục tung $\left(d_{(i)}^2\right)$ và ghép với phân vị lý thuyết Chi-bình phương bậc tự do $p = 2$,
+    \[
+        q_i = \chi_2^2\left(\frac{i - 0.5}{10}\right) = -2 \ln\left(1 - \frac{i - 0.5}{10}\right)
+    \]
+    để làm trục hoành $(q_i)$.
+
+    \begin{table}[H]
+        \centering
+        \caption{Phân vị $\chi^2_2$ và $d^2_{(i)}$ sau biến đổi đồng thời của $10$ xe.}
+        \label{tab:ch7-430chi2}
+        \small
+        \renewcommand{\arraystretch}{1.03}
+        \begin{tabular}{ccrr@{\qquad}ccrr}
+        \toprule
+        \rowcolor{fami!8} $i$ & Xe & $q_i$ & $d^2_{(i)}$ & $i$ & Xe & $q_i$ & $d^2_{(i)}$ \\
+        \midrule
+        1 & 5 & $0.1026$ & $0.1804$ & 6 & 9 & $1.5970$ & $1.3644$ \\
+        2 & 4 & $0.3250$ & $0.7707$ & 7 & 1 & $2.0996$ & $2.6458$ \\
+        3 & 8 & $0.5754$ & $0.9880$ & 8 & 3 & $2.7726$ & $2.7616$ \\
+        4 & 2 & $0.8616$ & $1.1186$ & 9 & 7 & $3.7942$ & $3.4553$ \\
+        5 & 6 & $1.1957$ & $1.1396$ & 10 & 10 & $5.9915$ & $3.5756$ \\
+        \bottomrule
+        \end{tabular}
     \end{table}
 
-    \begin{figure}[htbp]
+    \begin{figure}[H]
         \centering
-        \includegraphics[width=0.58\textwidth]{bai430_chi2_joint.png}
-        \caption{Đồ thị Chi bình phương của cặp biến đổi đồng thời $\hat{\boldsymbol{\lambda}} \approx [0.22,\; 1.28]'$.}
+        \includegraphics[width=0.98\linewidth]{bai430_chi2_joint.png}
+        \caption{Đồ thị Chi bình phương của $10$ xe theo hai cách biến đổi.}
         \label{fig:ch7-430chi2}
     \end{figure}
-\end{enumerate}
 
+    Trên Hình~\ref{fig:ch7-430chi2}, hình thoi đánh dấu xe có $d^2$ lớn nhất. Khi tối ưu đồng thời, điểm cuối nằm dưới đường $y=x$ khá xa ($3.5756$ so với $5.9915$). Với $n=10$, đồ thị chưa đủ để kết luận dữ liệu có phân phối chuẩn hai chiều.
+\end{enumerate}
 \end{baitap}
 
-% =========================================================
-\begin{baitap}{4.40 (b)--(d): Biến đổi Box--Cox dữ liệu vườn quốc gia \cite[Exercise~4.40]{JW}}\label{bt:440bcd}
+\begin{baitap}{4.40 (b)--(d) --- Dữ liệu vườn quốc gia \cite[Exercise~4.40]{JW}}\label{bt:440bcd}
 
-Tiếp nối phần (a) ở Chương~\ref{ch:6} (dữ liệu Bảng~\ref{tab:ch6-parks}) đối với $15$ vườn quốc gia ($x_1$: diện tích, $x_2$: lượt khách), ta thực hiện các phép biến đổi lũy thừa Box--Cox để đưa dữ liệu về gần phân phối chuẩn.
-
+Xét dữ liệu về $n = 15$ vườn quốc gia ở Bảng~\ref{tab:ch6-parks} của Chương~\ref{ch:6}, gồm diện tích $x_1$ (mẫu Anh) và lượt khách $x_2$ (triệu lượt):
 \begin{enumerate}[label=(\alph*), start=2]
-    \item \textbf{Biến đổi cho $x_1$ (diện tích):} Do $x_1$ lệch phải (hệ số bất đối xứng mẫu $\approx 1.32$), ta cần $\lambda_1 < 1$. Cực đại hóa $\ell_1(\lambda_1)$ theo \eqref{eq:ch7-ellk} trên lưới giá trị (Bảng~\ref{tab:ch7-ell12}) cho $\hat{\lambda}_1 \approx 0.1949$ ($\ell_1(\hat{\lambda}_1) \approx -88.0563$). Chọn làm tròn $\lambda_1 = 0.25$. Kiểm định bằng hệ số $r_Q$ \eqref{eq:ch5-rQ} (so với giá trị tới hạn tại $n = 15$ \cite[Table~4.2]{JW}) cho thấy trước biến đổi $r_Q = 0.9039 < 0.9389$ (bác bỏ chuẩn ở mức $5\%$); sau biến đổi $r_Q = 0.9910 > 0.9503$ (không bác bỏ giả thiết chuẩn ở mức $5\%$ và $10\%$). Hình~\ref{fig:ch7-440x1} minh họa đường cong $\ell_1(\lambda_1)$ và đồ thị Q-Q của $x_1^{(0.25)}$.
+    \item\label{bt:440b} Xác định phép biến đổi lũy thừa $\hat{\lambda}_1$ làm cho $x_1$ xấp xỉ chuẩn và dựng đồ thị Q-Q của dữ liệu sau biến đổi.
+    \item\label{bt:440c} Xác định phép biến đổi lũy thừa $\hat{\lambda}_2$ làm cho $x_2$ xấp xỉ chuẩn và dựng đồ thị Q-Q của dữ liệu sau biến đổi.
+    \item Xác định bộ phép biến đổi đồng thời $\hat{\boldsymbol{\lambda}} = [\hat{\lambda}_1, \hat{\lambda}_2]'$ theo \eqref{eq:ch7-ellmulti} và so sánh với kết quả câu~\ref{bt:440b} và \ref{bt:440c}.
+\end{enumerate}
 
-    \item \textbf{Biến đổi cho $x_2$ (lượt khách):} Biến $x_2$ lệch phải mạnh (hệ số bất đối xứng $\approx 2.22$). Cực đại hóa $\ell_2(\lambda_2)$ cho $\hat{\lambda}_2 \approx -0.3457$ ($\ell_2(\hat{\lambda}_2) \approx -3.8374$); chọn làm tròn $\lambda_2 = -0.25$. Hệ số $r_Q$ tăng từ $0.8408$ (bác bỏ chuẩn ở mức $1\%$) lên $0.9672 > 0.9503$ (không bác bỏ giả thiết chuẩn ở mức $5\%$ và $10\%$). Đồ thị minh họa được trình bày ở Hình~\ref{fig:ch7-440x2}.
+\noindent\textbf{Lời giải.}
+\begin{enumerate}[label=(\alph*), start=2]
+    \item Thay số vào công thức \eqref{eq:ch7-ellk} để tìm $\hat{\lambda}_1$
 
-    \begin{table}[htbp]
-    \centering
-    \caption{Giá trị $\ell_1(\lambda_1)$ và $\ell_2(\lambda_2)$ tại một số mốc $\lambda$ cho dữ liệu $15$ vườn quốc gia.}
-    \label{tab:ch7-ell12}
+    \[
+        \ell(\lambda_1) = -\frac{n}{2} \ln \left[ \frac{1}{n} \sum_{j=1}^{n} \left( x_{j1}^{(\lambda_1)} - \overline{x_1^{(\lambda_1)}} \right)^2 \right] + (\lambda_1 - 1) \sum_{j=1}^{n} \ln(x_{j1})
+    \]
+
+    Với $n = 15$ và $\displaystyle\sum_{j=1}^{15} \ln(x_{j1}) \approx 81.56$:
+    \[
+        \ell(\lambda_1) = -7.5 \ln\left( s_{11}(\lambda_1) \right) + 81.56(\lambda_1 - 1)
+    \]
+
+    Điểm cực đại đạt được tại $\hat{\lambda}_1 \approx 0.1949$.
+
+    Sắp xếp $x_1$ tăng dần, tính $y_j = \dfrac{x_{j1}^{0.1949} - 1}{0.1949}$ (trục tung) và ghép với $q_j$ (trục hoành):
+
+    \begin{center}
     \small
-    \begin{tabular}{rrr@{\qquad}rrr}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabular}{cccc}
     \toprule
-    \rowcolor{fami!8} $\lambda$ & $\ell_1(\lambda)$ & $\ell_2(\lambda)$ & $\lambda$ & $\ell_1(\lambda)$ & $\ell_2(\lambda)$ \\
+    \rowcolor{fami!8}
+    $x_1$ & $q_j = \Phi^{-1}\left(\dfrac{j - 0.5}{15}\right)$ & $y_j = \dfrac{x_{j1}^{0.1949} - 1}{0.1949}$ & Tọa độ \rule[-14pt]{0pt}{34pt}\\
     \midrule
-    $-1.00$ & $-116.1734$ & $-4.8855$ & $0.20$ & $-88.0568$ & $-4.7898$ \\
-    $-0.60$ & $-101.2848$ & $-4.0117$ & $0.30$ & $-88.2504$ & --- \\
-    $-0.40$ & $-95.4846$  & $-3.8457$ & $0.40$ & $-88.7671$ & $-5.6722$ \\
-    $-0.30$ & ---         & $-3.8434$ & $0.70$ & $-91.8712$ & --- \\
-    $-0.20$ & $-91.2551$  & $-3.9001$ & $1.00$ & $-96.6669$ & $-10.1238$ \\
-    $0.00$  & $-88.7990$  & $-4.2057$ & $1.20$ & $-100.5174$ & $-12.1543$ \\
-    $0.10$  & $-88.2270$  & ---       & $1.50$ & $-107.0044$ & $-15.6146$ \\
+    5.6 & $-1.83$ & $2.05$ & $(-1.83, 2.05)$ \\
+    32.9 & $-1.28$ & $5.01$ & $(-1.28, 5.01)$ \\
+    35.8 & $-0.97$ & $5.17$ & $(-0.97, 5.17)$ \\
+    47.4 & $-0.73$ & $5.75$ & $(-0.73, 5.75)$ \\
+    146.6 & $-0.52$ & $8.43$ & $(-0.52, 8.43)$ \\
+    199 & $-0.34$ & $9.27$ & $(-0.34, 9.27)$ \\
+    235.6 & $-0.17$ & $9.75$ & $(-0.17, 9.75)$ \\
+    265.8 & $0.00$ & $10.10$ & $(0.00, 10.10)$ \\
+    310 & $0.17$ & $10.57$ & $(0.17, 10.57)$ \\
+    521.8 & $0.34$ & $12.24$ & $(0.34, 12.24)$ \\
+    761.3 & $0.52$ & $13.57$ & $(0.52, 13.57)$ \\
+    922.7 & $0.73$ & $14.28$ & $(0.73, 14.28)$ \\
+    1217.4 & $0.97$ & $15.36$ & $(0.97, 15.36)$ \\
+    1508.5 & $1.28$ & $16.24$ & $(1.28, 16.24)$ \\
+    2219.8 & $1.83$ & $17.91$ & $(1.83, 17.91)$ \\
     \bottomrule
     \end{tabular}
-    \end{table}
+    \end{center}
 
-    \begin{figure}[htbp]
+    Đường thẳng tham chiếu (Trendline): $y = 4.60q + 10.38$
+
+    \begin{figure}[H]
         \centering
-        \begin{subfigure}[t]{0.48\textwidth}
-            \centering
-            \includegraphics[width=\linewidth]{bai440_ell1.pdf}
-            \caption{Hàm $\ell_1(\lambda_1)$, cực đại tại $\hat{\lambda}_1 \approx 0.1949$}
-        \end{subfigure}\hfill
-        \begin{subfigure}[t]{0.48\textwidth}
-            \centering
-            \includegraphics[width=\linewidth]{bai440_qq1.pdf}
-            \caption{Đồ thị Q-Q của $x_1^{(0.25)}$ ($r_Q = 0.9910$)}
-        \end{subfigure}
-        \caption{Kết quả biến đổi Box--Cox cho biến diện tích $x_1$.}
+        \includegraphics[width=0.94\linewidth]{bai440_qq_lambda1.png}
+        \caption{Đồ thị Q-Q của diện tích sau biến đổi Box--Cox.}
         \label{fig:ch7-440x1}
     \end{figure}
 
-    \begin{figure}[htbp]
+    Hệ số $r_Q$ tăng từ $0.9039$ lên $0.9908$, vượt mốc tham khảo $0.9389$ ở mức $5\%$ với $n=15$ \cite[Bảng~4.2]{JW}.
+
+    \item Thay số vào công thức \eqref{eq:ch7-ellk} để tìm $\hat{\lambda}_2$
+
+    \[
+        \ell(\lambda_2) = -\frac{n}{2} \ln \left[ \frac{1}{n} \sum_{j=1}^{n} \left( x_{j2}^{(\lambda_2)} - \overline{x_2^{(\lambda_2)}} \right)^2 \right] + (\lambda_2 - 1) \sum_{j=1}^{n} \ln(x_{j2})
+    \]
+
+    Với $n = 15$ và $\displaystyle\sum_{j=1}^{15} \ln(x_{j2}) \approx 12.37$:
+    \[
+        \ell(\lambda_2) = -7.5 \ln\left( s_{22}(\lambda_2) \right) + 12.37(\lambda_2 - 1)
+    \]
+
+    Điểm cực đại đạt được tại $\hat{\lambda}_2 \approx -0.3457$.
+
+    Sắp xếp $x_2$ tăng dần, tính $y_j = \dfrac{x_{j2}^{-0.3457} - 1}{-0.3457}$ (trục tung) và ghép với $q_j$ (trục hoành):
+
+    \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabular}{cccc}
+    \toprule
+    \rowcolor{fami!8}
+    $x_2$ & $q_j = \Phi^{-1}\left(\dfrac{j - 0.5}{15}\right)$ & $y_j = \dfrac{x_{j2}^{-0.3457} - 1}{-0.3457}$ & Tọa độ \rule[-14pt]{0pt}{34pt}\\
+    \midrule
+    1.02 & $-1.83$ & $0.02$ & $(-1.83, 0.02)$ \\
+    1.09 & $-1.28$ & $0.08$ & $(-1.28, 0.08)$ \\
+    1.17 & $-0.97$ & $0.15$ & $(-0.97, 0.15)$ \\
+    1.23 & $-0.73$ & $0.20$ & $(-0.73, 0.20)$ \\
+    1.34 & $-0.52$ & $0.28$ & $(-0.52, 0.28)$ \\
+    2.05 & $-0.34$ & $0.64$ & $(-0.34, 0.64)$ \\
+    2.46 & $-0.17$ & $0.77$ & $(-0.17, 0.77)$ \\
+    2.53 & $0.00$ & $0.79$ & $(0.00, 0.79)$ \\
+    2.59 & $0.17$ & $0.81$ & $(0.17, 0.81)$ \\
+    2.8 & $0.34$ & $0.87$ & $(0.34, 0.87)$ \\
+    2.84 & $0.52$ & $0.88$ & $(0.52, 0.88)$ \\
+    3.14 & $0.73$ & $0.95$ & $(0.73, 0.95)$ \\
+    3.3 & $0.97$ & $0.98$ & $(0.97, 0.98)$ \\
+    4.4 & $1.28$ & $1.16$ & $(1.28, 1.16)$ \\
+    9.19 & $1.83$ & $1.55$ & $(1.83, 1.55)$ \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+
+    Đường thẳng tham chiếu (Trendline): $y = 0.43q + 0.67$
+
+    \begin{figure}[H]
         \centering
-        \begin{subfigure}[t]{0.48\textwidth}
-            \centering
-            \includegraphics[width=\linewidth]{bai440_ell2.pdf}
-            \caption{Hàm $\ell_2(\lambda_2)$, cực đại tại $\hat{\lambda}_2 \approx -0.3457$}
-        \end{subfigure}\hfill
-        \begin{subfigure}[t]{0.48\textwidth}
-            \centering
-            \includegraphics[width=\linewidth]{bai440_qq2.pdf}
-            \caption{Đồ thị Q-Q của $x_2^{(-0.25)}$ ($r_Q = 0.9672$)}
-        \end{subfigure}
-        \caption{Kết quả biến đổi Box--Cox cho biến lượt khách $x_2$.}
+        \includegraphics[width=0.94\linewidth]{bai440_qq_lambda2.png}
+        \caption{Đồ thị Q-Q của lượt khách sau biến đổi Box--Cox.}
         \label{fig:ch7-440x2}
     \end{figure}
 
-    \item \textbf{Biến đổi đồng thời cho chuẩn hai chiều:} Cực đại hóa $\ell(\lambda_1, \lambda_2)$ theo \eqref{eq:ch7-ellmulti} trên lưới quanh cặp tối ưu biên (Bảng~\ref{tab:ch7-440grid}) cho nghiệm số $(\hat{\lambda}_1, \hat{\lambda}_2) \approx (0.1738,\; -0.3410)$ với $\ell(\hat{\lambda}_1, \hat{\lambda}_2) \approx -90.4805$. Kết quả này rất gần cặp tối ưu riêng từng biến $(0.1949,\; -0.3457)$, cho phép chọn cặp làm tròn chung $(\lambda_1, \lambda_2) = (0.25,\; -0.25)$. Trên Hình~\ref{fig:ch7-440joint}(b), dữ liệu sau biến đổi đối xứng hơn và có dạng elip rõ hơn; hai điểm Great Smoky và Everglades nằm gần tâm hơn, phù hợp hơn với phân phối chuẩn hai chiều.
+    Hệ số $r_Q$ tăng từ $0.8408$ lên $0.9675$, vượt mốc tham khảo $0.9389$ ở mức $5\%$ với $n=15$ \cite[Bảng~4.2]{JW}.
 
-    \begin{table}[htbp]
-    \centering
-    \caption{Giá trị $\ell(\lambda_1, \lambda_2)$ trên lưới quanh điểm cực đại.}
-    \label{tab:ch7-440grid}
-    \small
-    \begin{tabular}{r@{\qquad}rrrrrr}
-    \toprule
-    \rowcolor{fami!8} $\lambda_1 \backslash \lambda_2$ & $-0.60$ & $-0.50$ & $-0.40$ & $-0.30$ & $-0.20$ & $-0.10$ \\
-    \midrule
-    $-0.10$ & $-92.34$ & $-92.22$ & $-92.15$ & $-92.14$ & $-92.19$ & $-92.32$ \\
-    $0.00$  & $-91.34$ & $-91.21$ & $-91.14$ & $-91.13$ & $-91.19$ & $-91.31$ \\
-    $0.10$  & $-90.80$ & $-90.67$ & $-90.60$ & $-90.60$ & $-90.66$ & $-90.78$ \\
-    $0.20$  & $-90.69$ & $-90.57$ & $-90.50$ & $-90.50$ & $-90.56$ & $-90.69$ \\
-    $0.30$  & $-90.97$ & $-90.86$ & $-90.79$ & $-90.79$ & $-90.85$ & $-90.98$ \\
-    $0.40$  & $-91.59$ & $-91.48$ & $-91.42$ & $-91.42$ & $-91.48$ & $-91.62$ \\
-    \bottomrule
-    \end{tabular}
-    \end{table}
+    \item Thay số vào công thức \eqref{eq:ch7-ellmulti} để tìm $\hat{\lambda} = [\hat{\lambda}_1, \hat{\lambda}_2]$
 
-    \begin{figure}[htbp]
+    \[
+        \ell(\lambda_1, \lambda_2) = -\frac{n}{2} \ln \big|S(\lambda_1, \lambda_2)\big| + (\lambda_1 - 1) \sum_{j=1}^{n} \ln(x_{j1}) + (\lambda_2 - 1) \sum_{j=1}^{n} \ln(x_{j2})
+    \]
+
+    Thay $n = 15$ và hai tổng logarit đã tính:
+    \[
+        \ell(\lambda_1, \lambda_2) = -7.5 \ln \big|S(\lambda_1, \lambda_2)\big| + 81.56(\lambda_1 - 1) + 12.37(\lambda_2 - 1)
+    \]
+
+    Điểm tối ưu:
+    \[
+        \hat{\lambda} = (\hat{\lambda}_1, \hat{\lambda}_2) \approx (0.1738, -0.3410)
+    \]
+
+    Tại điểm tối ưu này, vector trung bình mẫu và ma trận hiệp phương sai mẫu (chia $n - 1 = 14$) của dữ liệu sau biến đổi $y_j$ lần lượt là:
+    \[
+        \overline{y} \approx \begin{bmatrix} 9.61 \\ 0.68 \end{bmatrix}, \qquad
+        S \approx \begin{bmatrix} 16.87 & 0.75 \\ 0.75 & 0.20 \end{bmatrix}, \qquad
+        S^{-1} \approx \begin{bmatrix} 0.07 & -0.28 \\ -0.28 & 6.18 \end{bmatrix}
+    \]
+
+    Tính bình phương khoảng cách tổng quát $d_j^2 = (y_j - \overline{y})' S^{-1} (y_j - \overline{y})$ cho 15 quan sát, sắp xếp tăng dần để làm trục tung $\left(d_{(i)}^2\right)$ và ghép với phân vị lý thuyết Chi-bình phương bậc tự do $p = 2$,
+    \[
+        q_i = \chi_2^2\left(\frac{i - 0.5}{15}\right) = -2 \ln\left(1 - \frac{i - 0.5}{15}\right)
+    \]
+    để làm trục hoành $(q_i)$.
+
+    \begin{figure}[H]
         \centering
-        \begin{subfigure}[t]{0.46\textwidth}
-            \centering
-            \includegraphics[width=\linewidth]{bai440_contour.pdf}
-            \caption{Đường mức của $\ell(\lambda_1, \lambda_2)$}
-        \end{subfigure}\hfill
-        \begin{subfigure}[t]{0.50\textwidth}
-            \centering
-            \includegraphics[width=\linewidth]{bai440_after.pdf}
-            \caption{Dữ liệu trước và sau biến đổi $(0.25, -0.25)$}
-        \end{subfigure}
-        \caption{Tối ưu đồng thời $(\lambda_1, \lambda_2)$ và hiệu quả biến đổi trên dữ liệu $15$ vườn quốc gia.}
+        \includegraphics[width=0.98\linewidth]{bai440_chi2_compare.png}
+        \caption{Đồ thị Chi bình phương của $15$ vườn quốc gia theo hai cách biến đổi.}
         \label{fig:ch7-440joint}
     \end{figure}
-\end{enumerate}
 
+    Nghiệm đồng thời $(0.17, -0.34)$ gần với nghiệm riêng từng biến $(0.19, -0.35)$. Trên Hình~\ref{fig:ch7-440joint}, điểm xa tâm nhất khi tối ưu đồng thời là Everglades với $d^2 \approx 4.676$, thấp hơn phân vị lý thuyết tương ứng $6.802$. Với $n=15$, đồ thị chưa đủ để kết luận dữ liệu có phân phối chuẩn hai chiều.
+\end{enumerate}
 \end{baitap}
 
 \end{document}
