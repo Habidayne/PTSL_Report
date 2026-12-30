@@ -72,48 +72,67 @@ Hệ số $r_Q$ đo mức độ tuyến tính giữa các phân vị mẫu và c
 \end{tabular}
 \end{table}
 
-\begin{example}[Đồ thị Q-Q cho doanh thu 10 công ty đa quốc gia]\label{ex:ch5-qqX1}
-Xét biến doanh thu $X_1$ (tỷ USD) của $n=10$ công ty lớn nhất thế giới \cite[Exercise~1.4]{JW} (xem đầy đủ ba biến tại Bảng~\ref{tab:ch5-ex425data}). Sắp xếp tăng dần và tính $p_{(j)}$, $q_{(j)}$ cho kết quả ở Bảng~\ref{tab:ch5-qqX1} và đồ thị Hình~\ref{fig:ch5-qqX1}.
+% =====================================================================
+\begin{example}[Đồ thị Q-Q cho số đo độ cứng của $30$ tấm ván]\label{ex:ch5-qqX1}
+Mỗi tấm trong $n=30$ tấm ván được đo độ cứng theo bốn cách \cite[Table~4.3]{JW}: truyền sóng xung kích dọc tấm ván ($X_1$), làm tấm ván rung ($X_2$) và hai phép thử tĩnh ($X_3$, $X_4$); số liệu đầy đủ ở Bảng~\ref{tab:ch5-ex425data}. Ta xét biến $X_1$, có $\overline{x}=1906.10$ và $s=324.99$.
+
+\textbf{Kiểm tra sơ bộ.} Có $23/30$ quan sát nằm trong $[\overline{x}-s,\overline{x}+s]$ và $29/30$ quan sát nằm trong $[\overline{x}-2s,\overline{x}+2s]$, tức $\hat{p}_1\approx 0.767$ và $\hat{p}_2\approx 0.967$. Khi đó
+\begin{align*}
+    |\hat{p}_1-0.683| &\approx 0.084 < 3\sqrt{\frac{0.683(0.317)}{30}}\approx 0.255, \\
+    |\hat{p}_2-0.954| &\approx 0.013 < 3\sqrt{\frac{0.954(0.046)}{30}}\approx 0.115.
+\end{align*}
+Như vậy, kiểm tra sơ bộ chưa phát hiện sai lệch.
+
+\textbf{Đồ thị Q-Q.} Sắp xếp tăng dần và tính $p_{(j)}$, $q_{(j)}$ cho kết quả ở Bảng~\ref{tab:ch5-qqX1} và Hình~\ref{fig:ch5-qqX1}.
 
 \begin{table}[htbp]
 \centering
-\caption{Bảng tính đồ thị Q-Q cho biến doanh thu $X_1$ ($n=10$).}
+\caption{Bảng tính đồ thị Q-Q cho độ cứng $X_1$ ($n=30$).}
 \label{tab:ch5-qqX1}
-\small
-\begin{tabular}{clrrr}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccrrr@{\qquad}ccrrr}
 \toprule
-\rowcolor{fami!8} $j$ & Công ty & $x_{(j)}$ & $p_{(j)}$ & $q_{(j)}$ \\
+\rowcolor{fami!8} $j$ & Tấm & $x_{(j)}$ & $p_{(j)}$ & $q_{(j)}$ & $j$ & Tấm & $x_{(j)}$ & $p_{(j)}$ & $q_{(j)}$ \\
 \midrule
-1  & HSBC Group          & 62.97  & 0.05 & $-1.6449$ \\
-2  & Bank of America     & 65.45  & 0.15 & $-1.0364$ \\
-3  & ING Group           & 92.01  & 0.25 & $-0.6745$ \\
-4  & American Intl Group & 95.04  & 0.35 & $-0.3853$ \\
-5  & Citigroup           & 108.28 & 0.45 & $-0.1257$ \\
-6  & General Electric    & 152.36 & 0.55 & $0.1257$  \\
-7  & Toyota Motor        & 165.68 & 0.65 & $0.3853$  \\
-8  & ExxonMobil          & 263.99 & 0.75 & $0.6745$  \\
-9  & Royal Dutch/Shell   & 265.19 & 0.85 & $1.0364$  \\
-10 & BP                  & 285.06 & 0.95 & $1.6449$  \\
+1 & 17 & 1325 & 0.0167 & $-2.1280$ & 16 & 14 & 1867 & 0.5167 & $0.0418$ \\
+2 & 18 & 1419 & 0.0500 & $-1.6449$ & 17 & 1 & 1889 & 0.5500 & $0.1257$ \\
+3 & 30 & 1490 & 0.0833 & $-1.3830$ & 18 & 22 & 1899 & 0.5833 & $0.2104$ \\
+4 & 23 & 1633 & 0.1167 & $-1.1918$ & 19 & 7 & 1943 & 0.6167 & $0.2967$ \\
+5 & 4 & 1645 & 0.1500 & $-1.0364$ & 20 & 16 & 1954 & 0.6500 & $0.3853$ \\
+6 & 28 & 1655 & 0.1833 & $-0.9027$ & 21 & 5 & 1976 & 0.6833 & $0.4770$ \\
+7 & 11 & 1710 & 0.2167 & $-0.7835$ & 22 & 12 & 2046 & 0.7167 & $0.5730$ \\
+8 & 6 & 1712 & 0.2500 & $-0.6745$ & 23 & 24 & 2061 & 0.7500 & $0.6745$ \\
+9 & 20 & 1725 & 0.2833 & $-0.5730$ & 24 & 8 & 2104 & 0.7833 & $0.7835$ \\
+10 & 26 & 1727 & 0.3167 & $-0.4770$ & 25 & 3 & 2119 & 0.8167 & $0.9027$ \\
+11 & 10 & 1745 & 0.3500 & $-0.3853$ & 26 & 27 & 2168 & 0.8500 & $1.0364$ \\
+12 & 19 & 1828 & 0.3833 & $-0.2967$ & 27 & 21 & 2276 & 0.8833 & $1.1918$ \\
+13 & 13 & 1840 & 0.4167 & $-0.2104$ & 28 & 29 & 2326 & 0.9167 & $1.3830$ \\
+14 & 25 & 1856 & 0.4500 & $-0.1257$ & 29 & 2 & 2403 & 0.9500 & $1.6449$ \\
+15 & 15 & 1859 & 0.4833 & $-0.0418$ & 30 & 9 & 2983 & 0.9833 & $2.1280$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Do tính đối xứng của $p_{(j)} = (j-0.5)/n$, các giá trị $q_{(j)}$ trong Bảng~\ref{tab:ch5-qqX1} thỏa mãn kiểm tra $\sum_{j=1}^{10} q_{(j)} = 0$.
-
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.62\textwidth]{qqplot_X1_v2.png}
-    \caption{Đồ thị Q-Q của biến doanh thu $X_1$ ($n=10$) cùng đường thẳng tham chiếu.}
+    \includegraphics[width=0.72\textwidth]{qqplot_docung_X1.pdf}
+    \caption{Đồ thị Q-Q của độ cứng $X_1$ ($n=30$) cùng đường tham chiếu $x=\overline{x}+sq$.}
     \label{fig:ch5-qqX1}
 \end{figure}
 
-Tính theo \eqref{eq:ch5-rQ}, ta thu được $r_Q \approx 0.9372$. So với Bảng~\ref{tab:ch5-rQcrit} tại $n=10$, ta có $r_Q = 0.9372 > 0.934 = r_{c,0.10}$ và $r_Q > 0.918 = r_{c,0.05}$. Do đó, ta \textbf{không bác bỏ} giả thuyết phân phối biên của $X_1$ là chuẩn một chiều ở cả mức ý nghĩa $10\%$ và $5\%$. Tuy nhiên, đây mới chỉ là kết luận cho riêng phân phối biên của $X_1$.
+Phần lớn các điểm bám gần đường tham chiếu, nhưng điểm lớn nhất (tấm $9$, $x=2983$) nằm cao hơn hẳn đường này, cho thấy đuôi phải có dấu hiệu nặng hơn phân phối chuẩn. Tính theo \eqref{eq:ch5-rQ}, ta thu được $r_Q\approx 0.9599$. So với Bảng~\ref{tab:ch5-rQcrit} tại $n=30$:
+\[
+    r_{c,0.025}=0.957 < r_Q = 0.9599 < 0.964 = r_{c,0.05}.
+\]
+Do đó, ta \textbf{bác bỏ} giả thuyết phân phối biên của $X_1$ là chuẩn một chiều ở mức ý nghĩa $5\%$, nhưng không bác bỏ ở mức $2.5\%$. Đây là trường hợp sát ngưỡng. Ví dụ cũng cho thấy kiểm tra sơ bộ có thể bỏ sót sai lệch ở đuôi phân phối.
 \end{example}
 
 % =========================================================
 \section{Đánh giá tính chuẩn nhiều chiều bằng đồ thị Chi bình phương}
 \label{sec:ch5-chi2plot}
 
+\subsection{Cơ sở lý thuyết}
 
 Với vector $\mathbf{X} \sim N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ có hàm mật độ \eqref{eq:ch1-mvn}, theo Kết quả~\ref{res:4.7}\ref{res:4.7a} (khi $|\boldsymbol{\Sigma}| > 0$), bình phương khoảng cách thống kê tuân theo phân phối Chi bình phương $p$ bậc tự do:
 \[
@@ -160,84 +179,100 @@ Khi cỡ mẫu đủ lớn so với số chiều, các giá trị $d_j^2$ đư�
     \]
 \end{enumerate}
 
-\begin{baitap}{4.25 \cite[Exercise~4.25]{JW}}\label{bt:425}
-
-Sử dụng đầy đủ $p=3$ biến của $10$ công ty lớn nhất thế giới \cite[Exercise~1.4]{JW}: Doanh thu ($X_1$), Lợi nhuận ($X_2$) và Tổng tài sản ($X_3$), đơn vị tỷ USD. Dựng đồ thị Chi bình phương với các phân vị $\chi_3^2$ đề cho: $0.3518$, $0.7978$, $1.2125$, $1.6416$, $2.1095$, $2.6430$, $3.2831$, $4.1083$, $5.3170$, $7.8147$.
-
-\noindent\textbf{Lời giải.} Từ dữ liệu gốc ở Bảng~\ref{tab:ch5-ex425data}, ta tính được:
+% =====================================================================
+\begin{example}[Đồ thị Chi bình phương cho bốn số đo độ cứng]\label{ex:ch5-chisq}\label{bt:425}
+Sử dụng đồng thời $p=4$ số đo độ cứng của $n=30$ tấm ván ở Ví dụ~\ref{ex:ch5-qqX1} \cite[Example~4.14]{JW}. Từ Bảng~\ref{tab:ch5-ex425data}, ta tính được:
 \begin{align*}
-    \overline{\mathbf{x}} &= \begin{bmatrix} 155.603 \\ 14.704 \\ 710.911 \end{bmatrix}, \\
+    \overline{\mathbf{x}} &= \begin{bmatrix} 1906.10 \\ 1749.53 \\ 1509.13 \\ 1724.97 \end{bmatrix}, \\
     \mathbf{S} &= \begin{bmatrix}
-        7476.4533 & 303.6186 & -35575.9596 \\
-        303.6186 & 26.1903 & -1053.8274 \\
-        -35575.9596 & -1053.8274 & 237054.2700
+        105616.30 & 94613.53 & 87289.71 & 94230.73 \\
+        94613.53 & 101510.12 & 76137.10 & 81064.36 \\
+        87289.71 & 76137.10 & 91917.09 & 90352.38 \\
+        94230.73 & 81064.36 & 90352.38 & 104227.96
     \end{bmatrix},
 \end{align*}
 và ma trận nghịch đảo:
 \[
-    \mathbf{S}^{-1} \approx \begin{bmatrix}
-        8.6697\times 10^{-4} & -5.8643\times 10^{-3} & 1.0404\times 10^{-4} \\
-        -5.8643\times 10^{-3} & 8.6166\times 10^{-2} & -4.9703\times 10^{-4} \\
-        1.0404\times 10^{-4} & -4.9703\times 10^{-4} & 1.7623\times 10^{-5}
+    \mathbf{S}^{-1} \approx 10^{-6}\begin{bmatrix}
+        122.474 & -64.446 & -22.685 & -40.939 \\
+        -64.446 & 61.742 & -0.071 & 10.305 \\
+        -22.685 & -0.071 & 82.949 & -51.342 \\
+        -40.939 & 10.305 & -51.342 & 83.099
     \end{bmatrix}.
 \]
-Tổng các khoảng cách thỏa mãn đẳng thức kiểm tra $\sum_{j=1}^{10} d_j^2 = 27.0000 = (n-1)p = 9 \times 3$. Sắp xếp $d_{(j)}^2$ tăng dần và đối chiếu với phân vị $\chi_3^2$ trong Bảng~\ref{tab:ch5-ex425sorted} (hai cột $q_{c,3}(p_{(j)})$ trùng khớp với sai số $< 10^{-4}$) cho đồ thị Chi bình phương ở Hình~\ref{fig:ch5-chisq}.
+Các khoảng cách thỏa mãn đẳng thức kiểm tra $\sum_{j=1}^{30} d_j^2 = 116 = (n-1)p = 29\times 4$.
 
 \begin{table}[htbp]
 \centering
-\caption{Số liệu 10 công ty lớn nhất thế giới và bình phương khoảng cách thống kê.}
+\caption{Bốn số đo độ cứng của $30$ tấm ván \cite[Table~4.3]{JW} và bình phương khoảng cách thống kê.}
 \label{tab:ch5-ex425data}
-\small
-\begin{tabular}{lrrrr}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{crrrrr@{\qquad}crrrrr}
 \toprule
-\rowcolor{fami!8} Công ty & $x_{j1}$ (Doanh thu) & $x_{j2}$ (Lợi nhuận) & $x_{j3}$ (Tài sản) & $d_j^2$ \\
+\rowcolor{fami!8} Tấm & $x_{j1}$ & $x_{j2}$ & $x_{j3}$ & $x_{j4}$ & $d_j^2$ & Tấm & $x_{j1}$ & $x_{j2}$ & $x_{j3}$ & $x_{j4}$ & $d_j^2$ \\
 \midrule
-Citigroup           & 108.28 & 17.05 & 1484.10 & 4.8364 \\
-General Electric    & 152.36 & 16.59 & 750.33  & 0.3142 \\
-American Intl Group & 95.04  & 10.91 & 766.42  & 1.2894 \\
-Bank of America     & 65.45  & 14.14 & 1110.46 & 2.0195 \\
-HSBC Group          & 62.97  & 9.52  & 1031.29 & 1.4073 \\
-ExxonMobil          & 263.99 & 25.33 & 195.26  & 4.9090 \\
-Royal Dutch/Shell   & 265.19 & 18.54 & 193.83  & 1.6418 \\
-BP                  & 285.06 & 15.73 & 191.11  & 4.3520 \\
-ING Group           & 92.01  & 8.10  & 1175.16 & 3.0411 \\
-Toyota Motor        & 165.68 & 11.13 & 211.15  & 3.1891 \\
+1 & 1889 & 1651 & 1561 & 1778 & 0.6000 & 16 & 1954 & 2149 & 1180 & 1281 & 16.8474 \\
+2 & 2403 & 2048 & 2087 & 2197 & 5.4770 & 17 & 1325 & 1170 & 1002 & 1176 & 3.5018 \\
+3 & 2119 & 1700 & 1815 & 2222 & 7.6166 & 18 & 1419 & 1371 & 1252 & 1308 & 3.9901 \\
+4 & 1645 & 1627 & 1110 & 1533 & 5.2076 & 19 & 1828 & 1634 & 1602 & 1755 & 1.3632 \\
+5 & 1976 & 1916 & 1614 & 1883 & 1.3981 & 20 & 1725 & 1594 & 1313 & 1646 & 1.4650 \\
+6 & 1712 & 1712 & 1439 & 1546 & 2.2191 & 21 & 2276 & 2189 & 1547 & 2111 & 9.8980 \\
+7 & 1943 & 1685 & 1271 & 1671 & 4.9883 & 22 & 1899 & 1614 & 1422 & 1477 & 5.0557 \\
+8 & 2104 & 1820 & 1717 & 1874 & 1.4877 & 23 & 1633 & 1513 & 1290 & 1516 & 0.7962 \\
+9 & 2983 & 2794 & 2412 & 2581 & 12.2648 & 24 & 2061 & 1867 & 1646 & 2037 & 2.5386 \\
+10 & 1745 & 1600 & 1384 & 1508 & 0.7665 & 25 & 1856 & 1493 & 1356 & 1533 & 4.5768 \\
+11 & 1710 & 1591 & 1518 & 1667 & 1.9308 & 26 & 1727 & 1412 & 1238 & 1469 & 3.3980 \\
+12 & 2046 & 1907 & 1627 & 1898 & 0.4635 & 27 & 2168 & 1896 & 1701 & 1834 & 2.3816 \\
+13 & 1840 & 1841 & 1595 & 1741 & 2.6959 & 28 & 1655 & 1675 & 1414 & 1597 & 2.9952 \\
+14 & 1867 & 1685 & 1493 & 1678 & 0.1296 & 29 & 2326 & 2301 & 2065 & 2234 & 6.2838 \\
+15 & 1859 & 1649 & 1389 & 1714 & 1.0792 & 30 & 1490 & 1382 & 1214 & 1284 & 2.5838 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Sắp xếp $d_{(j)}^2$ tăng dần và đối chiếu với phân vị $\chi_4^2$ trong Bảng~\ref{tab:ch5-ex425sorted} cho đồ thị ở Hình~\ref{fig:ch5-chisq}.
+
 \begin{table}[htbp]
 \centering
-\caption{Bảng sắp xếp $d_{(j)}^2$ và đối chiếu phân vị $\chi_3^2$ lý thuyết ($n=10, p=3$).}
+\caption{Bảng sắp xếp $d_{(j)}^2$ và đối chiếu phân vị $\chi_4^2$ lý thuyết ($n=30$, $p=4$).}
 \label{tab:ch5-ex425sorted}
-\small
-\begin{tabular}{clrrrr}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccrrr@{\qquad}ccrrr}
 \toprule
-\rowcolor{fami!8} $j$ & Công ty & $d_{(j)}^2$ & $p_{(j)}$ & $q_{c,3}(p_{(j)})$ tính được & $q_{c,3}(p_{(j)})$ đề cho \\
+\rowcolor{fami!8} $j$ & Tấm & $d_{(j)}^2$ & $p_{(j)}$ & $q_{c,4}(p_{(j)})$ & $j$ & Tấm & $d_{(j)}^2$ & $p_{(j)}$ & $q_{c,4}(p_{(j)})$ \\
 \midrule
-1  & General Electric    & 0.3142 & 0.05 & 0.3518 & 0.3518 \\
-2  & American Intl Group & 1.2894 & 0.15 & 0.7978 & 0.7978 \\
-3  & HSBC Group          & 1.4073 & 0.25 & 1.2125 & 1.2125 \\
-4  & Royal Dutch/Shell   & 1.6418 & 0.35 & 1.6416 & 1.6416 \\
-5  & Bank of America     & 2.0195 & 0.45 & 2.1095 & 2.1095 \\
-6  & ING Group           & 3.0411 & 0.55 & 2.6430 & 2.6430 \\
-7  & Toyota Motor        & 3.1891 & 0.65 & 3.2831 & 3.2831 \\
-8  & BP                  & 4.3520 & 0.75 & 4.1083 & 4.1083 \\
-9  & Citigroup           & 4.8364 & 0.85 & 5.3170 & 5.3170 \\
-10 & ExxonMobil          & 4.9090 & 0.95 & 7.8147 & 7.8147 \\
+1 & 14 & 0.1296 & 0.0167 & 0.3894 & 16 & 13 & 2.6959 & 0.5167 & 3.4643 \\
+2 & 12 & 0.4635 & 0.0500 & 0.7107 & 17 & 28 & 2.9952 & 0.5500 & 3.6871 \\
+3 & 1 & 0.6000 & 0.0833 & 0.9542 & 18 & 26 & 3.3980 & 0.5833 & 3.9220 \\
+4 & 10 & 0.7665 & 0.1167 & 1.1680 & 19 & 17 & 3.5018 & 0.6167 & 4.1712 \\
+5 & 23 & 0.7962 & 0.1500 & 1.3665 & 20 & 18 & 3.9901 & 0.6500 & 4.4377 \\
+6 & 15 & 1.0792 & 0.1833 & 1.5561 & 21 & 25 & 4.5768 & 0.6833 & 4.7253 \\
+7 & 19 & 1.3632 & 0.2167 & 1.7406 & 22 & 7 & 4.9883 & 0.7167 & 5.0389 \\
+8 & 5 & 1.3981 & 0.2500 & 1.9226 & 23 & 22 & 5.0557 & 0.7500 & 5.3853 \\
+9 & 20 & 1.4650 & 0.2833 & 2.1038 & 24 & 4 & 5.2076 & 0.7833 & 5.7741 \\
+10 & 8 & 1.4877 & 0.3167 & 2.2859 & 25 & 2 & 5.4770 & 0.8167 & 6.2197 \\
+11 & 11 & 1.9308 & 0.3500 & 2.4701 & 26 & 29 & 6.2838 & 0.8500 & 6.7449 \\
+12 & 6 & 2.2191 & 0.3833 & 2.6575 & 27 & 3 & 7.6166 & 0.8833 & 7.3898 \\
+13 & 27 & 2.3816 & 0.4167 & 2.8494 & 28 & 21 & 9.8980 & 0.9167 & 8.2352 \\
+14 & 24 & 2.5386 & 0.4500 & 3.0469 & 29 & 9 & 12.2648 & 0.9500 & 9.4877 \\
+15 & 30 & 2.5838 & 0.4833 & 3.2514 & 30 & 16 & 16.8474 & 0.9833 & 12.0939 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.72\textwidth]{chisquare_plot_p3.png}
-    \caption{Đồ thị Chi bình phương dữ liệu 10 công ty ($p=3$).}
+    \includegraphics[width=0.75\textwidth]{dothi_chibinhphuong_docung.pdf}
+    \caption{Đồ thị Chi bình phương của bốn số đo độ cứng ($n=30$, $p=4$).}
     \label{fig:ch5-chisq}
 \end{figure}
 
-Trên Hình~\ref{fig:ch5-chisq}, 10 điểm nằm gần đường tham chiếu $y = x$, không xuất hiện đoạn cong hệ thống hay điểm tách biệt rõ rệt. Có đúng $5/10 = 50\%$ quan sát (General Electric, American Intl Group, HSBC Group, Royal Dutch/Shell, Bank of America) thỏa mãn $d_j^2 \le \chi_3^2(0.5) = 2.3660$, khớp với tiêu chí hỗ trợ $50\%$. Điểm có khoảng cách lớn nhất (ExxonMobil, $d^2 = 4.9090$) vẫn nhỏ hơn hẳn ngưỡng $\chi_3^2(0.05) = 7.8147$, nên không có ứng viên ngoại lai.
-\end{baitap}
+\textbf{Đánh giá.} Trên Hình~\ref{fig:ch5-chisq}, phần lớn các điểm nằm gần hoặc dưới đường $y=x$, nhưng các điểm ở đuôi trên tách lên phía trên đường này, rõ nhất là tấm $16$ ($d^2=16.8474$). Theo tiêu chí hỗ trợ $50\%$, có $17/30\approx 56.7\%$ quan sát thỏa mãn $d_j^2\le q_{c,4}(0.50)\approx 3.3567$, khá gần $50\%$. Tuy nhiên, tiêu chí này không phản ánh hành vi ở đuôi: có $3$ tấm (tấm $21$, $9$, $16$) vượt ngưỡng $\chi_4^2(0.05)=9.4877$, trong khi số kỳ vọng chỉ khoảng $30\times 0.05=1.5$. Các tấm $9$ và $16$ là những ứng viên ngoại lai rõ nhất, cần được kiểm tra lại.
+
+Kết quả này phù hợp với kiểm tra từng biến: $r_Q$ của $X_1,\ldots,X_4$ lần lượt là $0.9599$, $0.9504$, $0.9634$ và $0.9803$, trong đó ba giá trị đầu nhỏ hơn $r_{c,0.05}=0.964$. Vì vậy, chưa nên chấp nhận giả thiết chuẩn nhiều chiều cho toàn bộ dữ liệu này khi chưa xem xét các ngoại lai.
+\end{example}
 
 % =========================================================
 \section{Nhận xét về ảnh hưởng của cỡ mẫu}
@@ -248,6 +283,6 @@ Trên Hình~\ref{fig:ch5-chisq}, 10 điểm nằm gần đường tham chiếu $
     \item \textbf{Khi $n$ nhỏ:} Phép kiểm tra chỉ đủ khả năng phát hiện các vi phạm rất nghiêm trọng (ngoại lai lớn, phân phối lệch mạnh). Một đồ thị thẳng ở cỡ mẫu nhỏ chỉ cho thấy dữ liệu không có sai lệch nghiêm trọng so với giả thiết chuẩn, chưa đủ khẳng định chắc chắn tính chuẩn.
     \item \textbf{Khi $n$ lớn ($n - p > 25$):} Do hầu hết dữ liệu thực tế luôn có sai lệch nhỏ so với chuẩn lý tưởng, các phép kiểm định rất dễ bác bỏ giả thiết chuẩn ngay cả khi độ lệch không ảnh hưởng đáng kể đến kết luận thống kê.
 \end{itemize}
-Đối với tập dữ liệu $10$ công ty trên, vì $n - p = 7 \ll 25$, kết luận không phát hiện vi phạm chuẩn chỉ mang tính sơ bộ và cần được xem xét cẩn trọng khi thực hiện các phân tích tiếp theo hoặc kết hợp với phép biến đổi dữ liệu \cite[Sec.~4.8]{JW}.
+Đối với tập dữ liệu $30$ tấm ván trên, $n-p=26>25$, chỉ vừa vượt mốc nêu trên. Do đó, các sai lệch đã phát hiện cần được đánh giá cùng mức độ ảnh hưởng của các ngoại lai đến những phân tích tiếp theo, và có thể kết hợp với phép biến đổi dữ liệu \cite[Sec.~4.8]{JW}.
 
 \end{document}
