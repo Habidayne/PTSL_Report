@@ -135,13 +135,14 @@ Vì đạo hàm bậc hai luôn âm, $g(\eta)$ đạt cực đại duy nhất t�
 \end{proof}
 
 \begin{ketqua}{11}\label{res:4.11}
-Cho $\mathbf{X}_1, \ldots, \mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng thể chuẩn $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ với $n > p$ \cites[Result~4.11]{JW}[Theorem~3.2.1]{Anderson}. Khi đó (với xác suất $1$, $\widehat{\boldsymbol{\Sigma}} \succ 0$):
+Cho $\mathbf{X}_1, \ldots, \mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng thể chuẩn $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ với $n > p$ \cites[Result~4.11]{JW}[Theorem~3.2.1]{Anderson}. Khi đó (với xác suất $1$\footnotemark, $\widehat{\boldsymbol{\Sigma}} \succ 0$):
 \[
     \widehat{\boldsymbol{\mu}} = \overline{\mathbf{X}} = \frac{1}{n}\sum_{j=1}^n \mathbf{X}_j, \qquad
     \widehat{\boldsymbol{\Sigma}} = \frac{1}{n}\sum_{j=1}^n (\mathbf{X}_j - \overline{\mathbf{X}})(\mathbf{X}_j - \overline{\mathbf{X}})' = \frac{n-1}{n}\mathbf{S}
 \]
 lần lượt là các ước lượng hợp lý cực đại của $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$. Các giá trị quan sát tương ứng $\widehat{\boldsymbol{\mu}} = \overline{\mathbf{x}}$ và $\widehat{\boldsymbol{\Sigma}} = \frac{1}{n}\sum_{j=1}^n (\mathbf{x}_j - \overline{\mathbf{x}})(\mathbf{x}_j - \overline{\mathbf{x}})'$ được gọi là các giá trị ước lượng hợp lý cực đại.
 \end{ketqua}
+\footnotetext{Về mặt lý thuyết vẫn có thể xảy ra các mẫu đặc biệt làm $\widehat{\boldsymbol{\Sigma}}$ không xác định dương (ví dụ các điểm quan sát trùng nhau hoặc thẳng hàng khi $p = 2$), nhưng xác suất lấy trúng những mẫu như vậy bằng $0$ khi $n > p$ \cite[Sec.~3.2, Problem~3.17]{Anderson}.}
 
 \begin{proof}
 Cố định mẫu quan sát $\mathbf{x}_1, \ldots, \mathbf{x}_n$ và đặt:
