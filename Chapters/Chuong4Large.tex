@@ -123,7 +123,7 @@ Từ Kết quả~\ref{res:4.13} và Kết quả~\ref{res:4.7}\ref{res:4.7a}, d�
 \end{enumerate}
 
 \begin{example}[Mô phỏng thời gian phục vụ hai khâu]\label{ex:ch4-mophong}
-Ví dụ này do nhóm tự xây dựng và tự mô phỏng bằng Python, không trích từ tài liệu, nhằm kiểm tra bằng số các kết quả \eqref{eq:ch4-XbarP}, \eqref{eq:ch4-SP} và \eqref{eq:ch4-T2approx} trên một tổng thể \emph{không chuẩn}.
+Ví dụ này do nhóm tự xây dựng, nhằm kiểm tra \eqref{eq:ch4-XbarP}, \eqref{eq:ch4-SP} và \eqref{eq:ch4-T2approx} trên một tổng thể \emph{không chuẩn}.
 
 \noindent\textbf{Mô hình.} Một yêu cầu đi qua hai khâu nối tiếp với thời gian phục vụ $U_1, U_2$ (phút) độc lập, cùng tuân theo phân phối mũ có kỳ vọng $1$, do đó phương sai cũng bằng $1$ \cite[Sec.~5.5]{Ross}; phân phối này lệch phải mạnh nên rất xa phân phối chuẩn. Đặt $X_1 = U_1$ là thời gian xong khâu thứ nhất, $X_2 = U_1 + U_2$ là tổng thời gian qua cả hai khâu và $\mathbf{X} = (X_1, X_2)'$. Ta có $E(X_1) = 1$, $E(X_2) = 2$, $V(X_1) = 1$, $V(X_2) = V(U_1) + V(U_2) = 2$ và $\Cov(X_1, X_2) = V(U_1) = 1$, nên:
 \[
@@ -131,14 +131,14 @@ Ví dụ này do nhóm tự xây dựng và tự mô phỏng bằng Python, khô
     \boldsymbol{\Sigma} = \begin{bmatrix} 1 & 1 \\ 1 & 2 \end{bmatrix}.
 \]
 
-\noindent\textbf{Cách mô phỏng.} Với mỗi cỡ mẫu $n \in \{10, 30, 100, 500, 2000\}$, ta sinh một mẫu gồm $n$ quan sát của $\mathbf{X}$, tính $\overline{\mathbf{X}}$, $\mathbf{S}$ và ghi nhận bốn biến cố dưới đây có xảy ra hay không. Lặp lại độc lập $20\,000$ lần, tỷ lệ số lần xảy ra là ước lượng Monte Carlo \cite[Sec.~4.8]{Hogg} của xác suất tương ứng:
+\noindent\textbf{Cách mô phỏng.} Dữ liệu được sinh ngẫu nhiên bằng Python (thư viện NumPy) với seed $20261002$. Với mỗi cỡ mẫu $n \in \{10, 30, 100, 500, 2000\}$, ta sinh một mẫu gồm $n$ quan sát của $\mathbf{X}$, tính $\overline{\mathbf{X}}$, $\mathbf{S}$ và ghi nhận bốn biến cố dưới đây có xảy ra không. Lặp lại độc lập $20\,000$ lần, tỷ lệ số lần xảy ra là ước lượng Monte Carlo \cite[Sec.~4.8]{Hogg} của xác suất tương ứng:
 \begin{enumerate}[label=(\roman*)]
-    \item $\max_i |\overline{X}_i - \mu_i| \ge 0.1$, tức $\overline{\mathbf{X}}$ còn xa $\boldsymbol{\mu}$;
-    \item $\max_{i,k} |s_{ik} - \sigma_{ik}| \ge 0.25$, tức $\mathbf{S}$ còn xa $\boldsymbol{\Sigma}$;
-    \item $n(\overline{\mathbf{X}}-\boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\overline{\mathbf{X}}-\boldsymbol{\mu}) > \chi_2^2(0.05) = 5.9915$ (đã biết $\boldsymbol{\Sigma}$);
-    \item $n(\overline{\mathbf{X}}-\boldsymbol{\mu})'\mathbf{S}^{-1}(\overline{\mathbf{X}}-\boldsymbol{\mu}) > 5.9915$ (thay $\boldsymbol{\Sigma}$ bằng $\mathbf{S}$).
+    \item\label{it:ch4-xbar} $\max_i |\overline{X}_i - \mu_i| \ge 0.1$, tức $\overline{\mathbf{X}}$ còn xa $\boldsymbol{\mu}$;
+    \item\label{it:ch4-s} $\max_{i,k} |s_{ik} - \sigma_{ik}| \ge 0.25$, tức $\mathbf{S}$ còn xa $\boldsymbol{\Sigma}$;
+    \item\label{it:ch4-q} $n(\overline{\mathbf{X}}-\boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\overline{\mathbf{X}}-\boldsymbol{\mu}) > \chi_2^2(0.05) = 5.9915$ (đã biết $\boldsymbol{\Sigma}$);
+    \item\label{it:ch4-t2} $n(\overline{\mathbf{X}}-\boldsymbol{\mu})'\mathbf{S}^{-1}(\overline{\mathbf{X}}-\boldsymbol{\mu}) > 5.9915$ (thay $\boldsymbol{\Sigma}$ bằng $\mathbf{S}$).
 \end{enumerate}
-Theo lý thuyết, khi $n \to \infty$ thì xác suất của (i), (ii) tiến về $0$, còn của (iii), (iv) tiến về $0.05$. Các ngưỡng $0.1$ và $0.25$ được chọn để minh họa.
+Khi $n \to \infty$, xác suất của \ref{it:ch4-xbar} và \ref{it:ch4-s} tiến về $0$ theo \eqref{eq:ch4-XbarP} và \eqref{eq:ch4-SP}, còn xác suất của \ref{it:ch4-q} và \ref{it:ch4-t2} tiến về $0.05$ theo Kết quả~\ref{res:4.13} và \eqref{eq:ch4-T2approx}. Các ngưỡng $0.1$ và $0.25$ được chọn để minh họa.
 
 \begin{table}[H]
 \centering
@@ -147,7 +147,7 @@ Theo lý thuyết, khi $n \to \infty$ thì xác suất của (i), (ii) tiến v�
 \small
 \begin{tabular}{rcccc}
 \toprule
-\rowcolor{fami!8} $n$ & (i) $\overline{\mathbf{X}}$ xa $\boldsymbol{\mu}$ & (ii) $\mathbf{S}$ xa $\boldsymbol{\Sigma}$ & (iii) biết $\boldsymbol{\Sigma}$ & (iv) dùng $\mathbf{S}$ \\
+\rowcolor{fami!8} $n$ & \ref{it:ch4-xbar} $\overline{\mathbf{X}}$ xa $\boldsymbol{\mu}$ & \ref{it:ch4-s} $\mathbf{S}$ xa $\boldsymbol{\Sigma}$ & \ref{it:ch4-q} biết $\boldsymbol{\Sigma}$ & \ref{it:ch4-t2} dùng $\mathbf{S}$ \\
 \midrule
 10   & 0.9403 & 0.9700 & 0.0517 & 0.2160 \\
 30   & 0.8391 & 0.9024 & 0.0515 & 0.1176 \\
@@ -162,11 +162,11 @@ Giới hạn & 0 & 0 & 0.05 & 0.05 \\
 
 Kết quả ở Bảng~\ref{tab:ch4-mophong} cho thấy:
 \begin{itemize}
-    \item Hai cột (i) và (ii) đều giảm dần về $0$ khi $n$ tăng, phù hợp với \eqref{eq:ch4-XbarP} và \eqref{eq:ch4-SP}.
-    \item Cột (iii) chỉ lệch khỏi $0.05$ trong phạm vi sai số mô phỏng (khoảng $\pm 0.003$) ngay từ $n = 10$: trong ví dụ này, khi đã biết $\boldsymbol{\Sigma}$, xấp xỉ $\chi_2^2$ dùng được từ cỡ mẫu nhỏ.
-    \item Cột (iv) lệch xa $0.05$ khi $n$ nhỏ ($0.2160$ tại $n=10$; $0.1176$ tại $n=30$) và chỉ gần $0.05$ khi $n$ đạt vài trăm. Nguyên nhân là $\mathbf{S}$ chưa ước lượng tốt $\boldsymbol{\Sigma}$ (cột (ii)), nên cần $n - p$ đủ lớn mới dùng được \eqref{eq:ch4-T2approx}.
+    \item Hai cột \ref{it:ch4-xbar} và \ref{it:ch4-s} đều giảm dần về $0$ khi $n$ tăng, phù hợp với \eqref{eq:ch4-XbarP} và \eqref{eq:ch4-SP}.
+    \item Cột~\ref{it:ch4-q} chỉ lệch khỏi $0.05$ trong phạm vi sai số mô phỏng (khoảng $\pm 0.003$) ngay từ $n = 10$: trong ví dụ này, khi đã biết $\boldsymbol{\Sigma}$, xấp xỉ $\chi_2^2$ dùng được từ cỡ mẫu nhỏ.
+    \item Cột~\ref{it:ch4-t2} lệch xa $0.05$ khi $n$ nhỏ ($0.2160$ tại $n=10$; $0.1176$ tại $n=30$) và chỉ gần $0.05$ khi $n$ đạt vài trăm. Nguyên nhân là $\mathbf{S}$ chưa ước lượng tốt $\boldsymbol{\Sigma}$ (cột~\ref{it:ch4-s}), nên cần $n - p$ đủ lớn mới dùng được \eqref{eq:ch4-T2approx}.
 \end{itemize}
-Hình~\ref{fig:ch4-clt} minh họa Kết quả~\ref{res:4.13}: tại $n = 10$ đám mây điểm còn lệch về góc trên bên phải do phân phối mũ không đối xứng, còn tại $n = 500$ nó gần đối xứng và phù hợp với elip $95\%$ của $N_2(\mathbf{0}, \boldsymbol{\Sigma})$. Như vậy, tỷ lệ điểm nằm ngoài elip gần $5\%$ (cột (iii)) chưa đủ để kết luận $\sqrt{n}(\overline{\mathbf{X}} - \boldsymbol{\mu})$ đã gần chuẩn.
+Hình~\ref{fig:ch4-clt} minh họa Kết quả~\ref{res:4.13}: tại $n = 10$ đám mây điểm còn lệch về góc trên bên phải do phân phối mũ không đối xứng, còn tại $n = 500$ nó gần đối xứng và phù hợp với elip $95\%$ của $N_2(\mathbf{0}, \boldsymbol{\Sigma})$. Như vậy, tỷ lệ điểm nằm ngoài elip gần $5\%$ (cột~\ref{it:ch4-q}) chưa đủ để kết luận $\sqrt{n}(\overline{\mathbf{X}} - \boldsymbol{\mu})$ đã gần chuẩn.
 
 \begin{figure}[htbp]
     \centering
@@ -196,7 +196,7 @@ Tiếp tục câu~\ref{bt:421a}--\ref{bt:421c} của Bài tập~\ref{bt:421abc}:
 \end{itemize}
 
 \begin{remark}
-Xấp xỉ này tốt đến mức nào? Vì tổng thể ở đây có phân phối chuẩn, ta biết phân phối chính xác của đại lượng trên là $\frac{(n-1)p}{n-p}F_{p,\,n-p} = \frac{59 \cdot 4}{56}F_{4,56}$ \cites[Ch.~5]{JW}[Ch.~5]{Anderson}. Ở mức $5\%$, giá trị tới hạn chính xác là $\frac{59 \cdot 4}{56}F_{4,56}(0.05) \approx 10.69$, còn giá trị xấp xỉ là $\chi_4^2(0.05) \approx 9.49$. Do đó, nếu dùng ngưỡng $9.49$ thì xác suất vượt ngưỡng thực tế là khoảng $7.5\%$ thay vì $5\%$, cùng chiều sai lệch với cột (iv) của Bảng~\ref{tab:ch4-mophong}.
+Xấp xỉ này tốt đến mức nào? Vì tổng thể ở đây có phân phối chuẩn, ta biết phân phối chính xác của đại lượng trên là $\frac{(n-1)p}{n-p}F_{p,\,n-p} = \frac{59 \cdot 4}{56}F_{4,56}$ \cites[Ch.~5]{JW}[Ch.~5]{Anderson}. Ở mức $5\%$, giá trị tới hạn chính xác là $\frac{59 \cdot 4}{56}F_{4,56}(0.05) \approx 10.69$, còn giá trị xấp xỉ là $\chi_4^2(0.05) \approx 9.49$. Do đó, nếu dùng ngưỡng $9.49$ thì xác suất vượt ngưỡng thực tế là khoảng $7.5\%$ thay vì $5\%$, cùng chiều sai lệch với cột~\ref{it:ch4-t2} của Bảng~\ref{tab:ch4-mophong}.
 \end{remark}
 
 \end{baitap}
