@@ -76,14 +76,14 @@ Hệ số $r_Q$ đo mức độ tuyến tính giữa các phân vị mẫu và c
 \begin{example}[Đồ thị Q-Q cho số đo độ cứng của $30$ tấm ván]\label{ex:ch5-qqX1}
 Mỗi tấm trong $n=30$ tấm ván được đo độ cứng theo bốn cách \cite[Table~4.3]{JW}: truyền sóng xung kích dọc tấm ván ($X_1$), làm tấm ván rung ($X_2$) và hai phép thử tĩnh ($X_3$, $X_4$); số liệu đầy đủ ở Bảng~\ref{tab:ch5-ex425data}. Ta xét biến $X_1$, có $\overline{x}=1906.10$ và $s=324.99$.
 
-\textbf{Kiểm tra sơ bộ.} Có $23/30$ quan sát nằm trong $[\overline{x}-s,\overline{x}+s]$ và $29/30$ quan sát nằm trong $[\overline{x}-2s,\overline{x}+2s]$, tức $\hat{p}_1\approx 0.767$ và $\hat{p}_2\approx 0.967$. Khi đó
+Trước hết, kiểm tra sơ bộ cho thấy có $23/30$ quan sát nằm trong $[\overline{x}-s,\overline{x}+s]$ và $29/30$ quan sát nằm trong $[\overline{x}-2s,\overline{x}+2s]$, tức $\hat{p}_1\approx 0.767$ và $\hat{p}_2\approx 0.967$. Khi đó
 \begin{align*}
     |\hat{p}_1-0.683| &\approx 0.084 < 3\sqrt{\frac{0.683(0.317)}{30}}\approx 0.255, \\
     |\hat{p}_2-0.954| &\approx 0.013 < 3\sqrt{\frac{0.954(0.046)}{30}}\approx 0.115.
 \end{align*}
-Như vậy, kiểm tra sơ bộ chưa phát hiện sai lệch.
+Như vậy, bước kiểm tra sơ bộ chưa phát hiện sai lệch.
 
-\textbf{Đồ thị Q-Q.} Sắp xếp tăng dần và tính $p_{(j)}$, $q_{(j)}$ cho kết quả ở Bảng~\ref{tab:ch5-qqX1} và Hình~\ref{fig:ch5-qqX1}.
+Tiếp theo, sắp xếp tăng dần và tính $p_{(j)}$, $q_{(j)}$ để dựng đồ thị Q-Q, ta thu được kết quả ở Bảng~\ref{tab:ch5-qqX1} và Hình~\ref{fig:ch5-qqX1}.
 
 \begin{table}[htbp]
 \centering
@@ -267,7 +267,7 @@ Sắp xếp $d_{(j)}^2$ tăng dần và đối chiếu với phân vị $\chi_4^
     \label{fig:ch5-chisq}
 \end{figure}
 
-\textbf{Đánh giá.} Trên Hình~\ref{fig:ch5-chisq}, phần lớn các điểm nằm gần hoặc dưới đường $y=x$, nhưng các điểm ở đuôi trên tách lên phía trên đường này, rõ nhất là tấm $16$ ($d^2=16.8474$). Theo tiêu chí hỗ trợ $50\%$, có $17/30\approx 56.7\%$ quan sát thỏa mãn $d_j^2\le q_{c,4}(0.50)\approx 3.3567$, khá gần $50\%$. Tuy nhiên, tiêu chí này không phản ánh hành vi ở đuôi: có $3$ tấm (tấm $21$, $9$, $16$) vượt ngưỡng $\chi_4^2(0.05)=9.4877$, trong khi số kỳ vọng chỉ khoảng $30\times 0.05=1.5$. Các tấm $9$ và $16$ là những ứng viên ngoại lai rõ nhất, cần được kiểm tra lại.
+Trên Hình~\ref{fig:ch5-chisq}, phần lớn các điểm nằm gần hoặc dưới đường $y=x$, nhưng các điểm ở đuôi trên tách lên phía trên đường này, rõ nhất là tấm $16$ ($d^2=16.8474$). Theo tiêu chí hỗ trợ $50\%$, có $17/30\approx 56.7\%$ quan sát thỏa mãn $d_j^2\le q_{c,4}(0.50)\approx 3.3567$, khá gần $50\%$. Tuy nhiên, tiêu chí này không phản ánh hành vi ở đuôi: có $3$ tấm (tấm $21$, $9$, $16$) vượt ngưỡng $\chi_4^2(0.05)=9.4877$, trong khi số kỳ vọng chỉ khoảng $30\times 0.05=1.5$. Các tấm $9$ và $16$ là những ứng viên ngoại lai rõ nhất, cần được kiểm tra lại.
 
 Kết quả này phù hợp với kiểm tra từng biến: $r_Q$ của $X_1,\ldots,X_4$ lần lượt là $0.9599$, $0.9504$, $0.9634$ và $0.9803$, trong đó ba giá trị đầu nhỏ hơn $r_{c,0.05}=0.964$. Vì vậy, chưa nên chấp nhận giả thiết chuẩn nhiều chiều cho toàn bộ dữ liệu này khi chưa xem xét các ngoại lai.
 \end{example}
