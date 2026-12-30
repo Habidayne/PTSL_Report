@@ -185,19 +185,7 @@ Tiếp tục câu~\ref{bt:421a}--\ref{bt:421c} của Bài tập~\ref{bt:421abc}:
     60(\overline{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\overline{\mathbf{X}} - \boldsymbol{\mu}).
 \]
 
-\noindent\textbf{Lời giải.}
-\begin{itemize}
-    \item \textit{Kiểm tra điều kiện:} $\mathbf{X}_1, \ldots, \mathbf{X}_{60}$ độc lập, cùng phân phối; $\boldsymbol{\Sigma}$ hữu hạn và $|\boldsymbol{\Sigma}| > 0$; $n = 60$ lớn so với $p = 4$ ($n - p = 56$).
-    \item \textit{Khác biệt với câu~\ref{bt:421c}:} ở câu~\ref{bt:421c}, $\boldsymbol{\Sigma}$ đã biết nên dạng toàn phương có phân phối \emph{chính xác} $\chi_4^2$. Ở đây $\boldsymbol{\Sigma}$ được thay bằng $\mathbf{S}$, vốn cũng ngẫu nhiên, nên $\chi_4^2$ chỉ còn là phân phối \emph{xấp xỉ}.
-    \item \textit{Kết luận:} áp dụng \eqref{eq:ch4-T2approx} với $n = 60$, $p = 4$:
-    \[
-        60(\overline{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\overline{\mathbf{X}} - \boldsymbol{\mu}) \text{ có phân phối xấp xỉ } \chi_4^2.
-    \]
-\end{itemize}
-
-\begin{remark}
-Xấp xỉ này tốt đến mức nào? Vì tổng thể ở đây có phân phối chuẩn, ta biết phân phối chính xác của đại lượng trên là $\frac{(n-1)p}{n-p}F_{p,\,n-p} = \frac{59 \cdot 4}{56}F_{4,56}$ \cites[Ch.~5]{JW}[Ch.~5]{Anderson}. Ở mức $5\%$, giá trị tới hạn chính xác là $\frac{59 \cdot 4}{56}F_{4,56}(0.05) \approx 10.69$, còn giá trị xấp xỉ là $\chi_4^2(0.05) \approx 9.49$. Do đó, nếu dùng ngưỡng $9.49$ thì xác suất vượt ngưỡng thực tế là khoảng $7.5\%$ thay vì $5\%$, cùng chiều sai lệch với cột~\ref{it:ch4-t2} của Bảng~\ref{tab:ch4-mophong}.
-\end{remark}
+\noindent\textbf{Lời giải.} Với $n = 60$ và $p = 4$, các quan sát độc lập, ma trận $\boldsymbol{\Sigma}$ hữu hạn và không suy biến, đồng thời cỡ mẫu hiệu dụng $n - p = 56$ tương đối lớn. Khác với câu~\ref{bt:421c} khi $\boldsymbol{\Sigma}$ đã biết (cho phân phối $\chi_4^2$ chính xác), ở đây $\boldsymbol{\Sigma}$ được thay bằng ước lượng mẫu $\mathbf{S}$. Áp dụng kết quả mẫu lớn \eqref{eq:ch4-T2approx}, đại lượng $60(\overline{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\overline{\mathbf{X}} - \boldsymbol{\mu})$ có phân phối xấp xỉ $\chi_4^2$.
 
 \end{baitap}
 
