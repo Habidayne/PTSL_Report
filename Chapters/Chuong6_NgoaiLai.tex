@@ -85,7 +85,7 @@ Trong bộ dữ liệu gồm $112$ quan sát về $5$ phép đo độ cứng c�
 Xét dữ liệu gồm $4$ phép đo độ cứng $x_1, x_2, x_3, x_4$ trên $n = 30$ tấm gỗ (Bảng~\ref{tab:ch6-ex415}). Quan sát thứ~16 có khoảng cách $d^2 = 16.85 > \chi_4^2(0.005) = 14.86$, nên là ngoại lai nhiều chiều rõ rệt mặc dù từng giá trị chuẩn hóa $z_1, \ldots, z_4$ của nó đều nằm trong $[-1.4, 1.3]$. Quan sát thứ~9 cũng có khoảng cách lớn ($d^2 = 12.26$).
 
 {\footnotesize
-\renewcommand{\arraystretch}{1.02}
+\renewcommand{\arraystretch}{1}
 \setlength{\tabcolsep}{5pt}
 \begin{longtable}{rrrr@{\quad}c@{\quad}rrrr@{\quad}r}
 \caption{Dữ liệu độ cứng gỗ ($n=30$, $p=4$) và $d^2$ \cite{JW}.}\label{tab:ch6-ex415}\\
@@ -101,7 +101,6 @@ Xét dữ liệu gồm $4$ phép đo độ cứng $x_1, x_2, x_3, x_4$ trên $n 
 \endhead
 
 \midrule
-\multicolumn{10}{r}{\footnotesize\textit{Còn tiếp trang sau...}}\\
 \endfoot
 
 \bottomrule
@@ -140,9 +139,9 @@ Xét dữ liệu gồm $4$ phép đo độ cứng $x_1, x_2, x_3, x_4$ trên $n 
 
 Trên các biểu đồ phân tán từng cặp biến (Hình~\ref{fig:ch6-411}), mẫu~16 tách biệt khỏi đám mây dữ liệu ở hầu hết các cặp biến (mẫu này không thể kiểm tra lại do vật liệu không còn). Trong khi đó, mẫu~9 bị che khuất trên biểu đồ $x_3$ theo $x_4$ và gần như bị che khuất trên $x_1$ theo $x_3$, nhưng lại được nhận diện rõ nhờ khoảng cách $d^2$ khi xét đồng thời cả bốn biến. Các chuyên gia xác nhận mẫu~9 là tấm gỗ đặc biệt cứng và chắc; khi loại bỏ hai mẫu này, các quan sát còn lại bám sát đường thẳng trên đồ thị Chi bình phương.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.68\textwidth]{wood_scatter_4_11.png}
+    \includegraphics[width=0.55\textwidth]{wood_scatter_4_11.png}
     \caption{Biểu đồ phân tán dữ liệu độ cứng gỗ ($n=30$, $p=4$) \cite{JW}.}
     \label{fig:ch6-411}
 \end{figure}
@@ -184,7 +183,8 @@ Bảng~\ref{tab:ch6-parks} liệt kê dữ liệu gốc cùng các giá trị ch
 \centering
 \caption{Dữ liệu $15$ vườn quốc gia và $d_j^2$ (giảm dần).}
 \label{tab:ch6-parks}
-\small
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
 \begin{tabular}{lrrrrr}
 \toprule
 \rowcolor{fami!8} Vườn quốc gia & $x_1$ (Diện tích) & $x_2$ (Lượt khách) & $z_1$ & $z_2$ & $d_j^2$ \\
@@ -218,8 +218,8 @@ Trên đồ thị Chi bình phương (Hình~\ref{fig:ch6-440chi2}), $13$ điểm
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.62\textwidth]{bai440_chi2_orig.pdf}
-    \caption{Đồ thị Chi bình phương dữ liệu gốc $15$ vườn quốc gia.}
+    \includegraphics[width=0.44\textwidth]{bai440_chi2_orig.pdf}
+    \caption{Đồ thị Chi bình phương của dữ liệu gốc $15$ vườn quốc gia.}
     \label{fig:ch6-440chi2}
 \end{figure}
 
