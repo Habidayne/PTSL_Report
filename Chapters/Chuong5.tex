@@ -85,16 +85,26 @@ Như vậy, bước kiểm tra sơ bộ chưa phát hiện sai lệch.
 
 Tiếp theo, sắp xếp tăng dần và tính $p_{(j)}$, $q_{(j)}$ để dựng đồ thị Q-Q, ta thu được kết quả ở Bảng~\ref{tab:ch5-qqX1} và Hình~\ref{fig:ch5-qqX1}.
 
-\begin{table}[htbp]
-\centering
-\caption{Bảng tính đồ thị Q-Q cho độ cứng $X_1$ ($n=30$).}
-\label{tab:ch5-qqX1}
-\footnotesize
+{\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{ccrrr@{\qquad}ccrrr}
+\begin{longtable}{ccrrr@{\qquad}ccrrr}
+\caption{Bảng tính đồ thị Q-Q cho độ cứng $X_1$ ($n=30$).}\label{tab:ch5-qqX1}\\
 \toprule
 \rowcolor{fami!8} $j$ & Tấm & $x_{(j)}$ & $p_{(j)}$ & $q_{(j)}$ & $j$ & Tấm & $x_{(j)}$ & $p_{(j)}$ & $q_{(j)}$ \\
 \midrule
+\endfirsthead
+
+\multicolumn{10}{c}{\footnotesize\textit{(tiếp theo Bảng~\ref{tab:ch5-qqX1})}}\\
+\toprule
+\rowcolor{fami!8} $j$ & Tấm & $x_{(j)}$ & $p_{(j)}$ & $q_{(j)}$ & $j$ & Tấm & $x_{(j)}$ & $p_{(j)}$ & $q_{(j)}$ \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
 1 & 17 & 1325 & 0.0167 & $-2.1280$ & 16 & 14 & 1867 & 0.5167 & $0.0418$ \\
 2 & 18 & 1419 & 0.0500 & $-1.6449$ & 17 & 1 & 1889 & 0.5500 & $0.1257$ \\
 3 & 30 & 1490 & 0.0833 & $-1.3830$ & 18 & 22 & 1899 & 0.5833 & $0.2104$ \\
@@ -110,13 +120,11 @@ Tiếp theo, sắp xếp tăng dần và tính $p_{(j)}$, $q_{(j)}$ để dựng
 13 & 13 & 1840 & 0.4167 & $-0.2104$ & 28 & 29 & 2326 & 0.9167 & $1.3830$ \\
 14 & 25 & 1856 & 0.4500 & $-0.1257$ & 29 & 2 & 2403 & 0.9500 & $1.6449$ \\
 15 & 15 & 1859 & 0.4833 & $-0.0418$ & 30 & 9 & 2983 & 0.9833 & $2.1280$ \\
-\bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.72\textwidth]{qqplot_docung_X1.pdf}
+    \includegraphics[width=0.52\textwidth]{qqplot_docung_X1.pdf}
     \caption{Đồ thị Q-Q của độ cứng $X_1$ ($n=30$) cùng đường tham chiếu $x=\overline{x}+sq$.}
     \label{fig:ch5-qqX1}
 \end{figure}
@@ -265,7 +273,7 @@ Sắp xếp $d_{(j)}^2$ tăng dần và đối chiếu với phân vị $\chi_4^
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{dothi_chibinhphuong_docung.pdf}
+    \includegraphics[width=0.6\textwidth]{dothi_chibinhphuong_docung.pdf}
     \caption{Đồ thị Chi bình phương của bốn số đo độ cứng ($n=30$, $p=4$).}
     \label{fig:ch5-chisq}
 \end{figure}
