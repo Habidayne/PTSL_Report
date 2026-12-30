@@ -200,7 +200,7 @@ và ma trận nghịch đảo:
         -40.939 & 10.305 & -51.342 & 83.099
     \end{bmatrix}.
 \]
-Các khoảng cách thỏa mãn đẳng thức kiểm tra $\sum_{j=1}^{30} d_j^2 = 116 = (n-1)p = 29\times 4$.
+Các khoảng cách thỏa mãn đẳng thức $\sum_{j=1}^{30} d_j^2 = 116 = (n-1)p = 29\times 4$.
 
 \begin{table}[htbp]
 \centering
@@ -264,7 +264,7 @@ Sắp xếp $d_{(j)}^2$ tăng dần và đối chiếu với phân vị $\chi_4^
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.75\textwidth]{dothi_chibinhphuong_docung.pdf}
+    \includegraphics[width=0.7\textwidth]{dothi_chibinhphuong_docung.pdf}
     \caption{Đồ thị Chi bình phương của bốn số đo độ cứng ($n=30$, $p=4$).}
     \label{fig:ch5-chisq}
 \end{figure}
@@ -274,15 +274,13 @@ Trên Hình~\ref{fig:ch5-chisq}, phần lớn các điểm nằm gần hoặc d�
 Kết quả này phù hợp với kiểm tra từng biến: $r_Q$ của $X_1,\ldots,X_4$ lần lượt là $0.9599$, $0.9504$, $0.9634$ và $0.9803$, trong đó ba giá trị đầu nhỏ hơn $r_{c,0.05}=0.964$. Vì vậy, chưa nên chấp nhận giả thiết chuẩn nhiều chiều cho toàn bộ dữ liệu này khi chưa xem xét các ngoại lai.
 \end{example}
 
-% =========================================================
-\section{Nhận xét về ảnh hưởng của cỡ mẫu}
-\label{sec:ch5-comau}
-
+\begin{remark}[Ảnh hưởng của cỡ mẫu]\label{sec:ch5-comau}
 Độ tin cậy của các phép kiểm tra trực quan (đồ thị Q-Q, đồ thị Chi bình phương) phụ thuộc mạnh vào cỡ mẫu $n$ \cite{JW, Gnanadesikan}:
 \begin{itemize}
     \item \textbf{Khi $n$ nhỏ:} Phép kiểm tra chỉ đủ khả năng phát hiện các vi phạm rất nghiêm trọng (ngoại lai lớn, phân phối lệch mạnh). Một đồ thị thẳng ở cỡ mẫu nhỏ chỉ cho thấy dữ liệu không có sai lệch nghiêm trọng so với giả thiết chuẩn, chưa đủ khẳng định chắc chắn tính chuẩn.
     \item \textbf{Khi $n$ lớn ($n - p > 25$):} Do hầu hết dữ liệu thực tế luôn có sai lệch nhỏ so với chuẩn lý tưởng, các phép kiểm định rất dễ bác bỏ giả thiết chuẩn ngay cả khi độ lệch không ảnh hưởng đáng kể đến kết luận thống kê.
 \end{itemize}
 Đối với tập dữ liệu $30$ tấm ván trên, $n-p=26>25$, chỉ vừa vượt mốc nêu trên. Do đó, các sai lệch đã phát hiện cần được đánh giá cùng mức độ ảnh hưởng của các ngoại lai đến những phân tích tiếp theo, và có thể kết hợp với phép biến đổi dữ liệu \cite[Sec.~4.8]{JW}.
+\end{remark}
 
 \end{document}
