@@ -11,7 +11,7 @@ Xét $n$ vector ngẫu nhiên $p$ chiều $\mathbf{X}_1, \mathbf{X}_2, \ldots, \
 \[
     \mathbf{X}_j \sim N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma}), \qquad j = 1, 2, \ldots, n,
 \]
-trong đó $\boldsymbol{\mu} \in \mathbb{R}^p$ là vector kỳ vọng chưa biết và $\boldsymbol{\Sigma} \succ 0$ là ma trận hiệp phương sai chưa biết, đối xứng xác định dương \cite{JW}. Một mẫu quan sát được ký hiệu bởi $\mathbf{x}_1, \mathbf{x}_2, \ldots, \mathbf{x}_n$, với trung bình mẫu ngẫu nhiên $\overline{\mathbf{X}} = \frac{1}{n}\sum_{j=1}^n \mathbf{X}_j$, trung bình mẫu quan sát $\overline{\mathbf{x}} = \frac{1}{n}\sum_{j=1}^n \mathbf{x}_j$ và ma trận hiệp phương sai mẫu:
+trong đó $\boldsymbol{\mu} \in \mathbb{R}^p$ là vector kỳ vọng chưa biết và $\boldsymbol{\Sigma} \succ 0$ là ma trận hiệp phương sai chưa biết, đối xứng xác định dương \cite{JW}. Một mẫu quan sát được ký hiệu bởi $\mathbf{x}_1, \mathbf{x}_2, \ldots, \mathbf{x}_n$, với trung bình mẫu ngẫu nhiên $\overline{\mathbf{X}} = \frac{1}{n}\sum_{j=1}^n \mathbf{X}_j$, trung bình mẫu quan sát $\overline{\mathbf{x}} = \frac{1}{n}\sum_{j=1}^n \mathbf{x}_j$ và ma trận hiệp phương sai mẫu (với $n \ge 2$):
 \[
     \mathbf{S} = \frac{1}{n-1}\sum_{j=1}^n (\mathbf{X}_j - \overline{\mathbf{X}})(\mathbf{X}_j - \overline{\mathbf{X}})',
 \]
@@ -135,7 +135,7 @@ Vì đạo hàm bậc hai luôn âm, $g(\eta)$ đạt cực đại duy nhất t�
 \end{proof}
 
 \begin{ketqua}{11}\label{res:4.11}
-Cho $\mathbf{X}_1, \ldots, \mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng thể chuẩn $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ \cites[Result~4.11]{JW}[Theorem~3.2.1]{Anderson}. Khi đó:
+Cho $\mathbf{X}_1, \ldots, \mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng thể chuẩn $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ với $n > p$ \cites[Result~4.11]{JW}[Theorem~3.2.1]{Anderson}. Khi đó (với xác suất $1$, $\widehat{\boldsymbol{\Sigma}} \succ 0$):
 \[
     \widehat{\boldsymbol{\mu}} = \overline{\mathbf{X}} = \frac{1}{n}\sum_{j=1}^n \mathbf{X}_j, \qquad
     \widehat{\boldsymbol{\Sigma}} = \frac{1}{n}\sum_{j=1}^n (\mathbf{X}_j - \overline{\mathbf{X}})(\mathbf{X}_j - \overline{\mathbf{X}})' = \frac{n-1}{n}\mathbf{S}
@@ -163,7 +163,7 @@ Thay $\boldsymbol{\mu} = \overline{\mathbf{x}}$ vào hàm hợp lý, ta được
 \[
     L(\overline{\mathbf{x}}, \boldsymbol{\Sigma}) = \frac{1}{(2\pi)^{np/2}|\boldsymbol{\Sigma}|^{n/2}} e^{-\frac{1}{2}\tr(\boldsymbol{\Sigma}^{-1}\mathbf{B}_{\mathbf{x}})}.
 \]
-Nhân tử $(2\pi)^{-np/2}$ không phụ thuộc vào $\boldsymbol{\Sigma}$. Áp dụng Kết quả~\ref{res:4.10} với $b = \frac{n}{2}$ và $\mathbf{B} = \mathbf{B}_{\mathbf{x}}$, ta thu được:
+Nhân tử $(2\pi)^{-np/2}$ không phụ thuộc vào $\boldsymbol{\Sigma}$. Do $n > p$, ma trận $\mathbf{B}_{\mathbf{x}} \succ 0$ với xác suất $1$. Áp dụng Kết quả~\ref{res:4.10} với $b = \frac{n}{2}$ và $\mathbf{B} = \mathbf{B}_{\mathbf{x}}$, ta thu được:
 \[
     \widehat{\boldsymbol{\Sigma}} = \frac{1}{n}\mathbf{B}_{\mathbf{x}} = \frac{1}{n}\sum_{j=1}^n (\mathbf{x}_j - \overline{\mathbf{x}})(\mathbf{x}_j - \overline{\mathbf{x}})'.
 \]
@@ -183,7 +183,7 @@ Cần phân biệt rõ: trước khi quan sát dữ liệu, $\overline{\mathbf{X
 
 \subsection{Giá trị cực đại và phương sai tổng quát}
 
-Tại các giá trị ước lượng hợp lý cực đại của mẫu quan sát, đặt $\mathbf{B} = \sum_{j=1}^n (\mathbf{x}_j - \overline{\mathbf{x}})(\mathbf{x}_j - \overline{\mathbf{x}})' = n\widehat{\boldsymbol{\Sigma}}$. Khi đó $\tr(\widehat{\boldsymbol{\Sigma}}^{-1}\mathbf{B}) = \tr(n\mathbf{I}_p) = np$, nên:
+Tại các giá trị ước lượng hợp lý cực đại của mẫu quan sát, đặt $\mathbf{B} = \sum_{j=1}^n (\mathbf{x}_j - \overline{\mathbf{x}})(\mathbf{x}_j - \overline{\mathbf{x}})' = n\widehat{\boldsymbol{\Sigma}}$. Giả sử $n > p$ và $\mathbf{B} \succ 0$ (tức $\widehat{\boldsymbol{\Sigma}} \succ 0$ và $|\mathbf{s}| > 0$); khi đó $\tr(\widehat{\boldsymbol{\Sigma}}^{-1}\mathbf{B}) = \tr(n\mathbf{I}_p) = np$, nên:
 \begin{equation}\label{eq:ch2-Lmax1}
     L(\widehat{\boldsymbol{\mu}}, \widehat{\boldsymbol{\Sigma}}) = \frac{1}{(2\pi)^{np/2}|\widehat{\boldsymbol{\Sigma}}|^{n/2}} e^{-np/2}.
 \end{equation}
@@ -209,7 +209,7 @@ Nếu $h(\boldsymbol{\theta})$ là một hàm của tham số $\boldsymbol{\thet
 \]
 Ví dụ:
 \begin{enumerate}
-    \item Với $h(\boldsymbol{\mu}, \boldsymbol{\Sigma}) = \boldsymbol{\mu}'\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}$, ta có $\widehat{\boldsymbol{\mu}'\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}} = \widehat{\boldsymbol{\mu}}'\widehat{\boldsymbol{\Sigma}}^{-1}\widehat{\boldsymbol{\mu}}$.
+    \item Với $h(\boldsymbol{\mu}, \boldsymbol{\Sigma}) = \boldsymbol{\mu}'\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}$, ta có $\widehat{\boldsymbol{\mu}'\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}} = \widehat{\boldsymbol{\mu}}'\widehat{\boldsymbol{\Sigma}}^{-1}\widehat{\boldsymbol{\mu}}$ (khi $\widehat{\boldsymbol{\Sigma}} \succ 0$).
     \item Với độ lệch chuẩn của biến thứ $i$, $h(\boldsymbol{\Sigma}) = \sqrt{\sigma_{ii}}$, ta có $\widehat{\sqrt{\sigma_{ii}}} = \sqrt{\widehat{\sigma}_{ii}}$, trong đó $\widehat{\sigma}_{ii} = \frac{1}{n}\sum_{j=1}^n (X_{ji} - \overline{X}_i)^2$.
 \end{enumerate}
 
@@ -222,11 +222,11 @@ Cho mẫu ngẫu nhiên $\mathbf{X} = (\mathbf{X}_1, \ldots, \mathbf{X}_n)$ ph�
 \[
     P_{\boldsymbol{\theta}}\big(\mathbf{X} \in A \mid T(\mathbf{X}) = t\big) = P\big(\mathbf{X} \in A \mid T(\mathbf{X}) = t\big), \qquad \forall \boldsymbol{\theta} \in \Theta,
 \]
-với mọi biến cố $A$ thuộc không gian mẫu. Riêng với biến ngẫu nhiên liên tục có hàm mật độ đồng thời $f(\mathbf{x}_1, \ldots, \mathbf{x}_n; \boldsymbol{\theta})$, hàm mật độ có điều kiện
+với mọi biến cố $A$ thuộc không gian mẫu. Riêng với biến ngẫu nhiên liên tục có hàm mật độ đồng thời $f(\mathbf{x}_1, \ldots, \mathbf{x}_n; \boldsymbol{\theta})$, với $f_T(t; \boldsymbol{\theta}) > 0$, hàm mật độ có điều kiện
 \[
     f_{\mathbf{X} \mid T=t}(\mathbf{x}_1, \ldots, \mathbf{x}_n) = \frac{f(\mathbf{x}_1, \ldots, \mathbf{x}_n; \boldsymbol{\theta})}{f_T(t; \boldsymbol{\theta})}
 \]
-không phụ thuộc vào $\boldsymbol{\theta}$.
+(xác định trên tập $\{(\mathbf{x}_1, \ldots, \mathbf{x}_n) : T(\mathbf{x}_1, \ldots, \mathbf{x}_n) = t\}$, và bằng $0$ ở ngoài) không phụ thuộc vào $\boldsymbol{\theta}$.
 \end{definition}
 
 Trong thực hành, việc kiểm tra tính đủ trực tiếp từ phân phối có điều kiện thường phức tạp; thay vào đó, ta thường sử dụng tiêu chuẩn tương đương sau.
@@ -290,16 +290,22 @@ Theo Kết quả~\ref{res:4.11}:
 \]
 Mặt khác:
 \begin{align*}
-    \sum_{j=1}^4 (\mathbf{x}_j - \overline{\mathbf{x}})(\mathbf{x}_j - \overline{\mathbf{x}})'
+    \mathbf{B}_{\mathbf{x}} = \sum_{j=1}^4 (\mathbf{x}_j - \overline{\mathbf{x}})(\mathbf{x}_j - \overline{\mathbf{x}})'
     &= \begin{bmatrix}-1\\0\end{bmatrix}\begin{bmatrix}-1 & 0\end{bmatrix}
     + \begin{bmatrix}0\\-2\end{bmatrix}\begin{bmatrix}0 & -2\end{bmatrix} \\
     &\quad + \begin{bmatrix}1\\1\end{bmatrix}\begin{bmatrix}1 & 1\end{bmatrix}
     + \begin{bmatrix}0\\1\end{bmatrix}\begin{bmatrix}0 & 1\end{bmatrix}
     = \begin{bmatrix} 2 & 1 \\ 1 & 6 \end{bmatrix}.
 \end{align*}
-Do đó ta thu được giá trị ước lượng hợp lý cực đại của $\boldsymbol{\Sigma}$:
+Vì $n = 4 > p = 2$, $\mathbf{B}_{\mathbf{x}}$ đối xứng và:
 \[
-    \widehat{\boldsymbol{\Sigma}} = \frac{1}{4}\sum_{j=1}^4 (\mathbf{x}_j - \overline{\mathbf{x}})(\mathbf{x}_j - \overline{\mathbf{x}})'
+    \Delta_1 = 2 > 0, \qquad
+    \Delta_2 = \begin{vmatrix} 2 & 1 \\ 1 & 6 \end{vmatrix} = 2 \cdot 6 - 1^2 = 11 > 0
+    \implies \mathbf{B}_{\mathbf{x}} \succ 0,
+\]
+nên theo Kết quả~\ref{res:4.11}, ta thu được giá trị ước lượng hợp lý cực đại của $\boldsymbol{\Sigma}$:
+\[
+    \widehat{\boldsymbol{\Sigma}} = \frac{1}{4}\mathbf{B}_{\mathbf{x}}
     = \begin{bmatrix} 1/2 & 1/4 \\ 1/4 & 3/2 \end{bmatrix}.
 \]
 
