@@ -1,74 +1,78 @@
 \documentclass[../Main.tex]{subfiles}
 \begin{document}
 
+
+\newenvironment{chSixBlock}[1]{%
+    \par\addvspace{\intextsep}%
+    \noindent\begin{minipage}{\linewidth}%
+    \linespread{1}\normalfont\centering
+    \captionsetup{type=#1}%
+}{%
+    \end{minipage}\par\addvspace{\intextsep}%
+}
+
 % =========================================================
 \section{Đặt vấn đề}
 \label{sec:ch6-datvande}
 
-Hầu hết các bộ dữ liệu thực tế chứa một vài quan sát bất thường, nằm tách biệt khỏi quy luật phân bố chung của phần lớn các quan sát còn lại. Với dữ liệu một biến, ngoại lai thường là các giá trị quá lớn hoặc quá nhỏ; với dữ liệu nhiều biến, việc nhận diện phức tạp hơn. Cần lưu ý rằng không phải ngoại lai nào cũng là số liệu sai sót: chúng hoàn toàn có thể là một thành phần hợp lệ của tổng thể và giúp người phân tích hiểu rõ hơn bản chất của hiện tượng đang nghiên cứu \cites[Sec.~4.7]{JW}[Sec.~1.1--1.3]{Hawkins}.
+Một quan sát có thể khác thường khi xét nhiều biến đồng thời, dù từng giá trị riêng lẻ đều khá phổ biến. Ngoại lai có thể phản ánh một đặc điểm thực của đối tượng, vì vậy cần kiểm tra nguyên nhân trước khi làm sạch dữ liệu \cites[Sec.~4.7]{JW}[Sec.~1.1--1.3]{Hawkins}.
 
-Khi điều kiện cho phép, các giá trị ngoại lai nên được phát hiện trước hết bằng phương pháp trực quan (biểu đồ chấm, biểu đồ phân tán). Hình~\ref{fig:ch6-outlier12d}(a) minh họa một ngoại lai đơn biến nằm cách xa phần còn lại. Tuy nhiên, trong trường hợp hai biến (Hình~\ref{fig:ch6-outlier12d}(b)), khi hai biến có tương quan dương và tập trung theo một vùng elip nghiêng, bên cạnh điểm ngoại lai dễ thấy ở góc trên bên phải (lớn bất thường ở cả biên $x_2$), còn xuất hiện một điểm nằm xa vùng elip dù từng tọa độ riêng lẻ của nó đều thuộc phạm vi bình thường. Điểm này không thể phát hiện được nếu chỉ kiểm tra các biểu đồ chấm một chiều.
+Trong Hình~\ref{fig:ch6-outlier12d}(a), điểm~A tách khỏi cụm trên trục $x_2$. Điểm~B khó nhận ra vì cả hai tọa độ đều nằm trong phạm vi thường gặp.
 
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[t]{0.46\textwidth}
+\begin{chSixBlock}{figure}
+    \begin{subfigure}[t]{0.485\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{outlier_1d.png}
-        \caption{Ngoại lai đơn biến}
+        \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{outlier_1d.png}
+        \caption{Xét riêng từng biến}
         \label{fig:ch6-out1d}
     \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.46\textwidth}
+    \begin{subfigure}[t]{0.485\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{outlier_2d.png}
-        \caption{Ngoại lai đơn biến và hai biến}
+        \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{outlier_2d.png}
+        \caption{Xét đồng thời hai biến}
         \label{fig:ch6-out2d}
     \end{subfigure}
-    \caption{Minh họa ngoại lai trong không gian một chiều và hai chiều \cite{JW}.}
+    \caption[Minh họa ngoại lai trong không gian một chiều và hai chiều \cite{JW}.]{Hai cách phát hiện ngoại lai trên cùng tập điểm, phỏng theo \cite[Fig.~4.10]{JW}.}
     \label{fig:ch6-outlier12d}
-\end{figure}
+\end{chSixBlock}
 
-Hơn nữa, phương pháp trực quan gặp hai giới hạn khi kích thước dữ liệu tăng: khi cỡ mẫu $n$ lớn, biểu đồ chấm không còn phù hợp; khi số biến $p$ lớn, số lượng biểu đồ phân tán từng cặp cần kiểm tra là $\binom{p}{2} = \frac{p(p-1)}{2}$, quá nhiều để quan sát thủ công. Do đó, trong không gian nhiều chiều, ta sử dụng bình phương khoảng cách thống kê \cite{Mahalanobis}:
+Ở Hình~\ref{fig:ch6-outlier12d}(b), $x_2$ thường tăng theo $x_1$. Điểm~B lại có $x_1$ khá lớn và $x_2$ thấp. Sự kết hợp này khiến B nằm xa xu hướng chung.
+
+Với $p$ biến, ta cần xem tới $p(p-1)/2$ biểu đồ phân tán. Để xét đồng thời cả $p$ biến khi $\mathbf{S}$ khả nghịch, ta dùng bình phương khoảng cách thống kê \cite{Mahalanobis} theo công thức
 \begin{equation}\label{eq:ch6-dj2}
     d_j^2 = (\mathbf{x}_j - \overline{\mathbf{x}})' \mathbf{S}^{-1} (\mathbf{x}_j - \overline{\mathbf{x}}), \qquad j = 1, \ldots, n.
 \end{equation}
-Một giá trị $d_j^2$ lớn bất thường báo hiệu quan sát $\mathbf{x}_j$ có thể là ngoại lai nhiều biến, ngay cả khi không thể nhận biết trực tiếp trên các biểu đồ một chiều hoặc hai chiều.
+$d_j^2$ càng lớn thì quan sát càng xa tâm mẫu sau khi tính đến độ phân tán và tương quan giữa các biến.
 
-% =========================================================
 \section{Quy trình phát hiện ngoại lai}
 \label{sec:ch6-quytrinh}
 
-Quy trình phát hiện ngoại lai gồm bốn bước tuần tự \cites{JW}[Sec.~8.1]{Hawkins}:
-\begin{enumerate}
-    \item Vẽ biểu đồ chấm cho từng biến.
-    \item Vẽ biểu đồ phân tán cho từng cặp biến (nếu $p$ không quá lớn).
-    \item Tính các giá trị chuẩn hóa:
+Quy trình phát hiện ngoại lai gồm bốn bước \cites{JW}[Sec.~8.1]{Hawkins}.
+\begin{enumerate}[itemsep=3pt,parsep=0pt,topsep=3pt]
+    \item Vẽ biểu đồ chấm cho từng biến để tìm các giá trị tách khỏi phần lớn quan sát.
+    \item Vẽ biểu đồ phân tán cho từng cặp biến nếu $p$ không quá lớn. Chú ý những điểm nằm xa xu hướng chung.
+    \item Tính giá trị chuẩn hóa của từng phép đo
     \[
-        z_{jk} = \frac{x_{jk} - \overline{x}_k}{\sqrt{s_{kk}}}, \qquad j = 1, \ldots, n; \quad k = 1, \ldots, p,
+        z_{jk}=\frac{x_{jk}-\overline{x}_k}{\sqrt{s_{kk}}}, \qquad j=1,\ldots,n,\quad k=1,\ldots,p,
     \]
-    và xem xét các giá trị quá lớn hoặc quá nhỏ (với $n$ vừa phải, $|z_{jk}| > 3.5$ có thể coi là lớn \cite[Sec.~4.7]{JW}).
-    \item Tính bình phương khoảng cách thống kê:
-    \[
-        d_j^2 = (\mathbf{x}_j - \overline{\mathbf{x}})'\mathbf{S}^{-1}(\mathbf{x}_j - \overline{\mathbf{x}}), \qquad j = 1, \ldots, n,
-    \]
-    và đối chiếu với phân vị của phân phối $\chi_p^2$. Trên đồ thị Chi bình phương, đây là các điểm nằm xa gốc tọa độ nhất.
+    rồi xem xét các giá trị có $|z_{jk}|$ lớn.
+    \item Tính $d_j^2$ theo \eqref{eq:ch6-dj2} và so sánh với các phân vị trên của $\chi_p^2$. Trên đồ thị Chi bình phương, chú ý các điểm ở đuôi trên lệch xa đường $y=x$.
 \end{enumerate}
 
-Khi đánh giá các ngưỡng ở Bước~3 và Bước~4, cần hiểu khái niệm ``lớn'' một cách tương đối theo $n$ và $p$:
-\begin{itemize}
-    \item \textbf{Đối với giá trị chuẩn hóa $z_{jk}$ (Bước~3):} Với biến chuẩn tắc $Z \sim N(0,1)$, xác suất $P(|Z| > 3) \approx 0.0027$ \cite[Sec.~5.4]{Ross}. Tổng cộng ta có $n \times p$ giá trị chuẩn hóa; chẳng hạn với $n = 100$ và $p = 5$ ($500$ giá trị), ngay cả khi dữ liệu tuân theo đúng phân phối chuẩn, ta vẫn kỳ vọng có khoảng $1$--$2$ giá trị tự nhiên vượt quá $\pm 3$. Do đó, ở cỡ mẫu vừa phải, chỉ các giá trị có $|z_{jk}| > 3.5$ mới đáng xem là bất thường \cite{JW}.
-    \item \textbf{Đối với khoảng cách $d_j^2$ (Bước~4):} Độ lớn của $d_j^2$ được đối chiếu với phân vị trên của phân phối $\chi_p^2$. Tuy nhiên, với $n = 100$, về mặt lý thuyết sẽ có khoảng $5$ quan sát tự nhiên vượt phân vị trên $5\%$ ($\chi_p^2(0.05)$). Vì vậy, để kết luận một quan sát là ngoại lai, cần sử dụng các mức phân vị khắt khe hơn (chẳng hạn $\alpha = 0.01$ hoặc $0.005$).
-\end{itemize}
+\noindent\textbf{Cách chọn ngưỡng.} Với $Z\sim N(0,1)$, ta có $P(|Z|>3)\approx 0.0027$ \cite[Sec.~5.4]{Ross}. Nếu $n=100$ và $p=5$, trong $500$ giá trị chuẩn hóa, ta có thể gặp khoảng $1$--$2$ giá trị nằm ngoài $[-3,3]$ ngay cả khi giả thiết chuẩn phù hợp. Vì vậy, với cỡ mẫu vừa phải, có thể dùng $|z_{jk}|>3.5$ làm dấu hiệu cần kiểm tra \cite[Sec.~4.7]{JW}.
 
-\begin{example}[Phát hiện lỗi nhập liệu trong dữ liệu độ cứng gỗ ($n=112$, $p=5$) {\cite{JW}}]\label{ex:ch6-wood5}
-Trong bộ dữ liệu gồm $112$ quan sát về $5$ phép đo độ cứng của gỗ, khi tính các giá trị chuẩn hóa, xuất hiện hai giá trị vượt quá $4.5$ (Bảng~\ref{tab:ch6-wood5}). Kiểm tra lại sổ ghi chép gốc cho thấy có lỗi nhập liệu: $x_5 = 2791$ được sửa thành $1241$ và $x_4 = 2746$ được sửa thành $1670$. Các sai sót trên một biến thường được phát hiện nhanh qua độ lớn bất thường của $z_{jk}$.
+Tương tự, theo xấp xỉ $\chi_p^2$, trong $100$ quan sát có thể có khoảng $5$ giá trị $d_j^2$ vượt phân vị trên $5\%$. Các mức $\alpha=0.01$ hoặc $0.005$ giúp tập trung vào những trường hợp cực đoan hơn. Cần kiểm tra nguyên nhân trước khi quyết định sửa hay loại một quan sát.
+
+\begin{example}[Phát hiện lỗi nhập liệu trong dữ liệu gỗ {\cite{JW}}]\label{ex:ch6-wood5}
+Trên mỗi tấm gỗ, nhóm nghiên cứu đo độ cứng bằng bốn cách và đo thêm độ bền kéo ($x_5$). Trong $112$ tấm gỗ, có hai giá trị chuẩn hóa vượt $4.5$ (Table~\ref{tab:ch6-wood5}). Đối chiếu với sổ ghi chép, nhóm nghiên cứu phát hiện hai lỗi nhập liệu và sửa $x_5$ từ $2791$ thành $1241$, $x_4$ từ $2746$ thành $1670$.
 \end{example}
 
-\begin{table}[htbp]
-\centering
+\begin{chSixBlock}{table}
 \caption{Dữ liệu độ cứng gỗ rút gọn ($n=112$, $p=5$) \cite{JW}.}
 \label{tab:ch6-wood5}
 \small
-\begin{tabular}{rrrrr@{\qquad}rrrrr}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
 \toprule
 \rowcolor{fami!8} $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$ & $z_1$ & $z_2$ & $z_3$ & $z_4$ & $z_5$ \\
 \midrule
@@ -79,18 +83,18 @@ Trong bộ dữ liệu gồm $112$ quan sát về $5$ phép đo độ cứng c�
 \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{chSixBlock}
 
-\begin{example}[Ngoại lai bị che khuất trong dữ liệu độ cứng gỗ ($n=30$, $p=4$) {\cite[Example~4.15]{JW}}]\label{ex:ch6-415}
-Xét dữ liệu gồm $4$ phép đo độ cứng $x_1, x_2, x_3, x_4$ trên $n = 30$ tấm gỗ (Bảng~\ref{tab:ch6-ex415}). Quan sát thứ~16 có khoảng cách $d^2 = 16.85 > \chi_4^2(0.005) = 14.86$, nên là ngoại lai nhiều chiều rõ rệt mặc dù từng giá trị chuẩn hóa $z_1, \ldots, z_4$ của nó đều nằm trong $[-1.4, 1.3]$. Quan sát thứ~9 cũng có khoảng cách lớn ($d^2 = 12.26$).
+\clearpage
+\begin{example}[Ngoại lai trong dữ liệu độ cứng gỗ {\cite[Example~4.15]{JW}}]\label{ex:ch6-415}
+Bảng~\ref{tab:ch6-ex415} gồm bốn phép đo độ cứng trên $30$ tấm gỗ. Hai phép đo đầu ($x_1$, $x_2$) là các phép thử động, hai phép đo sau ($x_3$, $x_4$) là các phép thử tĩnh.
 
-\begin{table}[htbp]
-\centering
+\begin{chSixBlock}{table}
 \caption{Dữ liệu độ cứng gỗ ($n=30$, $p=4$) và $d^2$ \cite{JW}.}
 \label{tab:ch6-ex415}
 \footnotesize
-\renewcommand{\arraystretch}{1.02}
-\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{5.5pt}
 \begin{tabular}{rrrr@{\quad}c@{\quad}rrrr@{\quad}r}
 \toprule
 \rowcolor{fami!8} $x_1$ & $x_2$ & $x_3$ & $x_4$ & \textbf{STT} & $z_1$ & $z_2$ & $z_3$ & $z_4$ & $d^2$ \\
@@ -103,14 +107,14 @@ Xét dữ liệu gồm $4$ phép đo độ cứng $x_1, x_2, x_3, x_4$ trên $n 
 1712 & 1712 & 1439 & 1546 & 6  & $-0.6$ & $-0.1$ & $-0.2$ & $-0.6$ & 2.22  \\
 1943 & 1685 & 1271 & 1671 & 7  & 0.1  & $-0.2$ & $-0.8$ & $-0.2$ & 4.99  \\
 2104 & 1820 & 1717 & 1874 & 8  & 0.6  & 0.2  & 0.7  & 0.5  & 1.49  \\
-\textbf{2983} & \textbf{2794} & \textbf{2412} & \textbf{2581} & \textbf{9} & \textbf{3.3} & \textbf{3.3} & \textbf{3.0} & \textbf{2.7} & \fbox{\textbf{12.26}} \\
+\rowcolor{teal!8} \textbf{2983} & \textbf{2794} & \textbf{2412} & \textbf{2581} & \textbf{9} & \textbf{3.3} & \textbf{3.3} & \textbf{3.0} & \textbf{2.7} & \fbox{\textbf{12.26}} \\
 1745 & 1600 & 1384 & 1508 & 10 & $-0.5$ & $-0.5$ & $-0.4$ & $-0.7$ & 0.77  \\
 1710 & 1591 & 1518 & 1667 & 11 & $-0.6$ & $-0.5$ & 0.0  & $-0.2$ & 1.93  \\
 2046 & 1907 & 1627 & 1898 & 12 & 0.4  & 0.5  & 0.4  & 0.5  & 0.46  \\
 1840 & 1841 & 1595 & 1741 & 13 & $-0.2$ & 0.3  & 0.3  & 0.0  & 2.70  \\
 1867 & 1685 & 1493 & 1678 & 14 & $-0.1$ & $-0.2$ & $-0.1$ & $-0.1$ & 0.13  \\
 1859 & 1649 & 1389 & 1714 & 15 & $-0.1$ & $-0.3$ & $-0.4$ & 0.0  & 1.08  \\
-\textbf{1954} & \textbf{2149} & \textbf{1180} & \textbf{1281} & \textbf{16} & \textbf{0.1} & \textbf{1.3} & \textbf{-1.1} & \textbf{-1.4} & \fbox{\textbf{16.85}} \\
+\rowcolor{orange!12} \textbf{1954} & \textbf{2149} & \textbf{1180} & \textbf{1281} & \textbf{16} & \textbf{0.1} & \textbf{1.3} & \textbf{-1.1} & \textbf{-1.4} & \fbox{\textbf{16.85}} \\
 1325 & 1170 & 1002 & 1176 & 17 & $-1.8$ & $-1.8$ & $-1.7$ & $-1.7$ & 3.50  \\
 1419 & 1371 & 1252 & 1308 & 18 & $-1.5$ & $-1.2$ & $-0.8$ & $-1.3$ & 3.99  \\
 1828 & 1634 & 1602 & 1755 & 19 & $-0.2$ & $-0.4$ & 0.3  & 0.1  & 1.36  \\
@@ -127,62 +131,70 @@ Xét dữ liệu gồm $4$ phép đo độ cứng $x_1, x_2, x_3, x_4$ trên $n 
 1490 & 1382 & 1214 & 1284 & 30 & $-1.3$ & $-1.2$ & $-1.0$ & $-1.4$ & 2.58  \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{chSixBlock}
 
-Trên các biểu đồ phân tán từng cặp biến (Hình~\ref{fig:ch6-411}), mẫu~16 tách biệt khỏi đám mây dữ liệu ở hầu hết các cặp biến (mẫu này không thể kiểm tra lại do vật liệu không còn). Trong khi đó, mẫu~9 bị che khuất trên biểu đồ $x_3$ theo $x_4$ và gần như bị che khuất trên $x_1$ theo $x_3$, nhưng lại được nhận diện rõ nhờ khoảng cách $d^2$ khi xét đồng thời cả bốn biến. Các chuyên gia xác nhận mẫu~9 là tấm gỗ đặc biệt cứng và chắc; khi loại bỏ hai mẫu này, các quan sát còn lại bám sát đường thẳng trên đồ thị Chi bình phương.
+\noindent\textbf{Mẫu 16} có $d^2=16.85$, vượt ngưỡng $\chi_4^2(0.005)\approx14.86$, mặc dù bốn giá trị chuẩn hóa sau khi làm tròn đều nằm trong $[-1.4,1.3]$. \textbf{Mẫu 9} có $d^2=12.26$ và cả bốn phép đo đều cao hơn trung bình (Fig.~\ref{fig:ch6-411}).
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.68\textwidth]{wood_scatter_4_11.png}
-    \caption{Biểu đồ phân tán dữ liệu độ cứng gỗ ($n=30$, $p=4$) \cite{JW}.}
+\begin{chSixBlock}{figure}
+    \includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{wood_scatter_4_11.png}
+    \caption[Biểu đồ phân tán dữ liệu độ cứng gỗ ($n=30$, $p=4$) \cite{JW}.]{Ma trận phân tán của bốn phép đo độ cứng trên $30$ tấm gỗ \cite[Table~4.4, Fig.~4.11]{JW}. Trong mỗi ô ngoài đường chéo, trục ngang biểu diễn biến ở cột và trục dọc biểu diễn biến ở hàng.}
     \label{fig:ch6-411}
-\end{figure}
+\end{chSixBlock}
+
+\noindent\textbf{Mẫu 16} có $x_2=2149$ cao hơn trung bình, nhưng $x_3=1180$ và $x_4=1281$ đều thấp. Độ lệch khỏi xu hướng chung thể hiện rõ nhất ở hai cặp $(x_2,x_3)$ và $(x_2,x_4)$. Nhóm nghiên cứu không thể kiểm tra lại vì mẫu gỗ không còn.
+
+\noindent\textbf{Mẫu 9} nằm ở góc trên bên phải của cả $12$ ô phân tán. Riêng trên mặt phẳng $(x_3,x_4)$, điểm này nằm gần phần kéo dài của xu hướng chung nên dễ bị bỏ qua nếu chỉ xét độ lệch khỏi xu hướng. Các chuyên gia cho rằng tấm gỗ này có thể đặc biệt cứng và chắc \cite[Example~4.15]{JW}.
+
+Khi tạm bỏ hai mẫu để đối chiếu, các điểm còn lại trên đồ thị Chi bình phương trong giáo trình bám sát đường thẳng tham chiếu hơn \cite[Fig.~4.9]{JW}.
 \end{example}
 
-% =========================================================
-\begin{baitap}{4.40 (a): Ngoại lai dữ liệu vườn quốc gia \cite[Exercise~4.40]{JW}}\label{bt:440a}
+\clearpage
+\begin{baitap}{4.40 (a) --- Dữ liệu vườn quốc gia \cite[Exercise~4.40]{JW}}\label{bt:440a}
 
-Xét dữ liệu về $n = 15$ vườn quốc gia \cite[Exercise~1.27]{JW} (xem Bảng~\ref{tab:ch6-parks}) gồm $p = 2$ biến: $x_1$ là diện tích (mẫu Anh) và $x_2$ là lượt khách (triệu lượt). Nhận xét về các ngoại lai có thể có trên biểu đồ phân tán của các biến gốc. \textit{(Các câu (b)--(d) về biến đổi Box--Cox được trình bày tiếp ở Bài tập~4.40 (b)--(d), Chương~\ref{ch:7}.)}
+Xét diện tích $x_1$ và lượt khách $x_2$ của $15$ vườn quốc gia trong Bài tập~1.27. Các số liệu và đơn vị giữ nguyên theo \cite[Table~1.11]{JW}. Hãy nhận xét về các điểm có thể là ngoại lai trên biểu đồ phân tán của hai biến gốc.
 
-\noindent\textbf{Lời giải.} Áp dụng Bước~1 và Bước~2 của quy tắc phát hiện ngoại lai, Hình~\ref{fig:ch6-440orig} cho thấy $11/15$ vườn quốc gia tập trung ở góc dưới bên trái ($x_1 < 1000$, $x_2 < 5$), Grand Canyon ($1217.4$; $4.40$) nằm sát nhóm này, còn ba điểm tách khỏi đám đông là: Great Smoky (lượt khách $9.19$ triệu, gấp hơn hai lần vườn đông khách thứ hai trong khi diện tích trung bình $521.8$), Yellowstone (diện tích lớn nhất $2219.8$), và Everglades (diện tích lớn thứ hai $1508.5$ nhưng lượt khách thuộc nhóm thấp nhất $1.23$).
+\noindent\textbf{Lời giải.} Trên Hình~\ref{fig:ch6-440orig}(a), Yellowstone có diện tích lớn nhất ($2219.8$), còn Great Smoky có lượng khách cao nhất ($9.19$ triệu lượt). Xét thêm Hình~\ref{fig:ch6-440orig}(b) để đánh giá đồng thời hai biến.
 
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+\begin{chSixBlock}{figure}
+    \begin{subfigure}[t]{\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{bai440_dotplots.pdf}
-        \caption{Biểu đồ chấm của $x_1$ và $x_2$}
+        \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{bai440_dotplots.pdf}
+        \caption{Phân bố từng biến. Các điểm gần nhau được xếp tầng để dễ phân biệt.}
         \label{fig:ch6-440dot}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
+    \end{subfigure}
+    \par\medskip
+    \begin{subfigure}[t]{\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{bai440_scatter.pdf}
-        \caption{Biểu đồ phân tán dữ liệu gốc}
+        \includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{bai440_scatter.pdf}
+        \caption{Biểu đồ phân tán trên thang đo gốc.}
         \label{fig:ch6-440scat}
     \end{subfigure}
     \caption{Biểu đồ chấm và phân tán dữ liệu $15$ vườn quốc gia.}
     \label{fig:ch6-440orig}
-\end{figure}
+\end{chSixBlock}
 
-Thực hiện Bước~3 và Bước~4, ta tính được vector trung bình và ma trận hiệp phương sai mẫu:
+Có $11/15$ vườn nằm trong vùng $x_1<1000$ và $x_2<5$. Grand Canyon ở gần nhóm này. \textbf{Great Smoky} và \textbf{Yellowstone} tách biệt rõ nhất. \textbf{Everglades} cũng đáng xem xét vì có diện tích lớn thứ hai ($1508.5$) nhưng chỉ đón $1.23$ triệu lượt khách.
+
+\clearpage
+\noindent\textbf{Đối chiếu bằng khoảng cách thống kê.} Để kiểm tra nhận xét từ biểu đồ phân tán, ta thực hiện thêm Bước~3 và Bước~4. Từ $15$ cặp số liệu gốc, ta thu được trung bình và ma trận hiệp phương sai mẫu
 \[
     \overline{\mathbf{x}} \approx \begin{bmatrix} 562.0133 \\ 2.7433 \end{bmatrix}, \qquad
     \mathbf{S} \approx \begin{bmatrix} 424177.2998 & 228.4165 \\ 228.4165 & 4.1323 \end{bmatrix}.
 \]
-Bảng~\ref{tab:ch6-parks} liệt kê dữ liệu gốc cùng các giá trị chuẩn hóa $z_{j1}, z_{j2}$ và bình phương khoảng cách thống kê $d_j^2$ theo \eqref{eq:ch6-dj2}, sắp xếp giảm dần theo $d_j^2$. Tổng các khoảng cách thỏa mãn đẳng thức kiểm tra $\sum_{j=1}^{15} d_j^2 = 28.000 = (n-1)p = 14 \times 2$.
+Bảng~\ref{tab:ch6-parks} liệt kê các quan sát theo thứ tự giảm dần của $d_j^2$. Tổng các bình phương khoảng cách thỏa mãn đẳng thức kiểm tra $\sum_{j=1}^{15}d_j^2=(n-1)p=28$.
 
-\begin{table}[htbp]
-\centering
+\begin{chSixBlock}{table}
 \caption{Dữ liệu $15$ vườn quốc gia và $d_j^2$ (giảm dần).}
 \label{tab:ch6-parks}
 \small
+\renewcommand{\arraystretch}{1.09}
 \begin{tabular}{lrrrrr}
 \toprule
 \rowcolor{fami!8} Vườn quốc gia & $x_1$ (Diện tích) & $x_2$ (Lượt khách) & $z_1$ & $z_2$ & $d_j^2$ \\
 \midrule
-\textbf{Great Smoky}     & 521.8  & 9.19 & $-0.06$ & $3.17$  & \fbox{\textbf{10.439}} \\
-\textbf{Yellowstone}     & 2219.8 & 2.84 & $2.55$  & $0.05$  & \fbox{\textbf{6.637}}  \\
-\textbf{Everglades}      & 1508.5 & 1.23 & $1.45$  & $-0.74$ & \fbox{\textbf{3.133}}  \\
+\rowcolor{orange!12} \textbf{Great Smoky}     & 521.8  & 9.19 & $-0.06$ & $3.17$  & \fbox{\textbf{10.439}} \\
+\rowcolor{teal!8} \textbf{Yellowstone}     & 2219.8 & 2.84 & $2.55$  & $0.05$  & \fbox{\textbf{6.637}}  \\
+\rowcolor{violet!7} \textbf{Everglades}      & 1508.5 & 1.23 & $1.45$  & $-0.74$ & \fbox{\textbf{3.133}}  \\
 Grand Canyon    & 1217.4 & 4.40 & $1.01$  & $0.81$  & $1.437$  \\
 Bryce Canyon    & 35.8   & 1.02 & $-0.81$ & $-0.85$ & $1.170$  \\
 Hot Springs     & 5.6    & 1.34 & $-0.85$ & $-0.69$ & $1.034$  \\
@@ -197,25 +209,31 @@ Grand Teton     & 310.0  & 2.46 & $-0.39$ & $-0.14$ & $0.155$  \\
 Yosemite        & 761.3  & 3.30 & $0.31$  & $0.27$  & $0.144$  \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{chSixBlock}
 
-Không có giá trị chuẩn hóa nào vượt ngưỡng $3.5$ (lớn nhất là $z_2 = 3.17$ tại Great Smoky), nên xét riêng từng biến chưa thấy ngoại lai rõ ràng. Đối chiếu với các phân vị trên của $\chi_2^2$ ($\chi_2^2(0.10) \approx 4.605$, $\chi_2^2(0.05) \approx 5.991$, $\chi_2^2(0.01) \approx 9.210$) và trên đồ thị Chi bình phương (Hình~\ref{fig:ch6-440chi2}):
-\begin{itemize}
-    \item \textbf{Great Smoky} ($d^2 = 10.439$) vượt ngưỡng $\chi_2^2(0.01)$, là ngoại lai hai chiều rõ nhất do lượng khách rất cao so với diện tích.
-    \item \textbf{Yellowstone} ($d^2 = 6.637$) vượt ngưỡng $\chi_2^2(0.05)$, chủ yếu do diện tích rất lớn.
-    \item \textbf{Everglades} ($d^2 = 3.133$) chưa vượt $\chi_2^2(0.10)$, nhưng tách khỏi nhóm chính trên biểu đồ phân tán vì diện tích lớn mà ít khách.
-\end{itemize}
-Trên đồ thị Chi bình phương (Hình~\ref{fig:ch6-440chi2}), $13$ điểm đầu nằm gần đường tham chiếu $y = x$, trong khi hai điểm cuối là Yellowstone và Great Smoky nhô cao hẳn lên trên; đây là dấu hiệu điển hình nhận biết ngoại lai hai chiều.
+Giá trị $|z_{jk}|$ lớn nhất là $3.17$ ở biến lượt khách của Great Smoky. Như vậy, nếu chỉ dùng ngưỡng $3.5$ cho từng biến, cả $15$ vườn đều không bị đánh dấu.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.62\textwidth]{bai440_chi2_orig.pdf}
-    \caption{Đồ thị Chi bình phương dữ liệu gốc $15$ vườn quốc gia.}
+\noindent\textbf{Cách dựng đồ thị Chi bình phương.} Ta đảo thứ tự các hàng trong Bảng~\ref{tab:ch6-parks} để được $d_{(1)}^2\leq\cdots\leq d_{(15)}^2$. Với $p=2$, hoành độ của điểm thứ $j$ là
+\[
+    q_j=q_{c,2}\!\left(\frac{j-0.5}{15}\right)
+    =-2\ln\!\left(1-\frac{j-0.5}{15}\right).
+\]
+Chẳng hạn, Great Smoky có $d^2$ lớn nhất nên ứng với $j=15$. Khi đó $q_{15}=-2\ln(1-14.5/15)\approx6.802$. Điểm cần vẽ có tọa độ $(6.802,\,10.439)$.
+
+\begin{chSixBlock}{figure}
+    \includegraphics[width=\linewidth,height=0.51\textheight,keepaspectratio]{bai440_chi2_orig.pdf}
+    \caption[Đồ thị Chi bình phương dữ liệu gốc $15$ vườn quốc gia.]{Đồ thị Chi bình phương của $15$ vườn quốc gia. Các đường ngang nét đứt biểu diễn phân vị trên của $\chi_2^2$. Hai đoạn chấm dọc cho thấy độ lệch so với đường $y=x$ của hai điểm cuối.}
     \label{fig:ch6-440chi2}
-\end{figure}
+\end{chSixBlock}
 
-Vì cỡ mẫu nhỏ ($n = 15$, $n - p = 13$, nhỏ hơn ngưỡng $25$ nêu ở Mục~\ref{sec:ch5-comau}) nên các ngưỡng $\chi_2^2$ so sánh ở trên chỉ mang tính định hướng. Do cả ba điểm đều là số liệu thực tế hợp lệ (không phải lỗi ghi chép), ta không loại bỏ chúng mà áp dụng phép biến đổi lũy thừa Box--Cox \cite{BoxCox} ở Chương~\ref{ch:7} để đưa dữ liệu về dạng gần chuẩn hơn.
+Trên Hình~\ref{fig:ch6-440chi2}, các điểm từ hạng $2$ đến hạng $13$ nằm dưới đường $y=x$. Hai điểm cuối nằm cao hơn hẳn đường này.
+\begin{itemize}[itemsep=4pt,parsep=0pt,topsep=4pt]
+    \item \textbf{Great Smoky} có $d^2=10.439>9.210$, vượt ngưỡng trên $1\%$. Lượng khách cao gấp hơn hai lần Grand Canyon, vườn đứng thứ hai về lượt khách.
+    \item \textbf{Yellowstone} có $d^2=6.637$, vượt ngưỡng trên $5\%$ ($5.991$) nhưng chưa vượt ngưỡng trên $1\%$. Điểm này nổi bật chủ yếu do diện tích lớn.
+    \item \textbf{Everglades} có $d^2=3.133<4.605$, chưa vượt ngưỡng trên $10\%$ dù vị trí trên biểu đồ phân tán đáng chú ý.
+\end{itemize}
 
+\noindent\textbf{Kết luận.} Với $n-p=13<25$ (Mục~\ref{sec:ch5-comau}), các ngưỡng $\chi_2^2$ chỉ mang tính tham khảo. Great Smoky và Yellowstone là hai trường hợp cần chú ý nhất. Chưa có bằng chứng về lỗi ghi chép nên ta giữ cả $15$ quan sát cho phần biến đổi Box--Cox \cite{BoxCox} ở Bài tập~4.40 (b)--(d), Chương~\ref{ch:7}.
 \end{baitap}
 
 \end{document}
