@@ -659,7 +659,7 @@ Cố định điều kiện $\mathbf{X}_2 = \mathbf{x}_2$, ta có:
 
 Trong ứng dụng, Kết quả~\ref{res:4.6} là cơ sở cho bài toán hồi quy tuyến tính nhiều biến và dự báo: kỳ vọng có điều kiện $\boldsymbol{\mu}_{1\mid 2}$ chính là hàm hồi quy tuyến tính tối ưu của $\mathbf{X}_1$ theo $\mathbf{X}_2$, còn $\boldsymbol{\Sigma}_{11\mid 2}$ là ma trận hiệp phương sai của sai số dự báo cho bộ dự báo tuyến tính tối ưu theo sai số bình phương trung bình \cite[Sec.~2.5]{Anderson}.
 
-\begin{baitap}{4.5 \cite[Exercise~4.5]{JW}}\label{bt:45}
+\begin{baitap}{\cite[Exercise~4.5]{JW}}\label{bt:45}
 Tìm các phân phối có điều kiện sau:
 \begin{enumerate}[label=(\alph*)]
     \item Phân phối của $(X_1 \mid X_2 = x_2)$ biết $\mathbf{X} \sim N_2(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ với $\mu_1 = 0$, $\mu_2 = 2$, $\sigma_{11} = 2$, $\sigma_{22} = 1$, $\rho_{12} = 0.5$.
@@ -676,7 +676,7 @@ Tìm các phân phối có điều kiện sau:
 \end{enumerate}
 
 \noindent\textbf{Lời giải.}
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}[label=(\alph*),itemsep=2pt,topsep=2pt]
     \item Từ giả thiết, $\sigma_1 = \sqrt{\sigma_{11}} = \sqrt{2}$, $\sigma_2 = \sqrt{\sigma_{22}} = 1$, suy ra $\sigma_{12} = \sigma_1\sigma_2\rho_{12} = \frac{1}{\sqrt{2}}$. Theo Kết quả~\ref{res:4.6}:
     \begin{align*}
         \mu_{1\mid 2} &= \mu_1 + \frac{\sigma_{12}}{\sigma_{22}}(x_2 - \mu_2) = 0 + \frac{1}{\sqrt{2}}(x_2 - 2) = \frac{1}{\sqrt{2}}x_2 - \sqrt{2}, \\
@@ -868,7 +868,7 @@ Cuối cùng, theo Kết quả~\ref{res:4.5}\ref{res:4.5b}, $\mathbf{V}_1$ và $
 \[
     \Cov(\mathbf{V}_1, \mathbf{V}_2) = \left(\sum_{i=1}^n b_i c_i\right)\boldsymbol{\Sigma} = \mathbf{0}.
 \]
-Vì $\boldsymbol{\Sigma} \succ 0$ (khác ma trận không), điều kiện này tương đương với $\sum_{i=1}^n b_i c_i = 0$.
+Vì $\boldsymbol{\Sigma} \succ 0$, điều kiện này tương đương với $\sum_{i=1}^n b_i c_i = 0$.
 \end{proof}
 
 \begin{example}[Tổ hợp tuyến tính các vector chuẩn độc lập {\cite[Example~4.8]{JW}}]\label{ex:ch1-48}

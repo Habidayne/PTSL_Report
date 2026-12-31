@@ -76,7 +76,7 @@ Cho hai ma trận $\mathbf{A}, \mathbf{B}$ cùng kích thước $m \times n$. Kh
     Mặt khác, xét $\mathbf{1} = [1, 1, \ldots, 1]_{1 \times n}'$. Tính toán trực tiếp cho thấy:
     \[
         \mathbf{I}_n \mathbf{1} = \frac{1}{n}\mathbf{J}_n \mathbf{1},
-        \qquad \text{hay} \qquad
+        \iff
         \left(\mathbf{I}_n - \frac{1}{n}\mathbf{J}_n\right)\mathbf{1} = \mathbf{0} = 0\,\mathbf{1}.
     \]
     Vậy $0$ là một trị riêng của $\mathbf{H}$ nên $|\mathbf{H}| = 0$, do đó $\rank(\mathbf{H}) \le n - 1$. Ta kết luận $\rank(\mathbf{H}) = n - 1$.
@@ -255,7 +255,7 @@ Cuối cùng, biểu diễn $a_{hi} = \sum_{j=1}^i t_{hj}^* t_{ij}^*$ ($h \ge i$
 \end{proof}
 
 % =========================================================
-\begin{baitap}{4.21 (a)--(c) \cite[Exercise~4.21]{JW}}\label{bt:421abc}
+\begin{baitap}{(a)--(c) \cite[Exercise~4.21]{JW}}\label{bt:421abc}
 
 Cho $\mathbf{X}_1, \ldots, \mathbf{X}_{60}$ là mẫu ngẫu nhiên kích thước $n=60$ lấy từ phân phối chuẩn bốn chiều $N_4(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ với $|\boldsymbol{\Sigma}| > 0$. Hãy xác định hoàn toàn phân phối của từng đại lượng sau:
 \begin{enumerate}[label=(\alph*)]

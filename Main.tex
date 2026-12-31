@@ -86,11 +86,11 @@
 \tcolorboxenvironment{corollary}{breakable, enhanced, colback=Fami!7!white, colframe=fami!80, boxrule=0pt, leftrule=2pt, arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt}
 \tcolorboxenvironment{definition}{breakable, enhanced, colback=Fami!7!white, colframe=fami!80, boxrule=0pt, leftrule=2pt, arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt}
 
-% Môi trường Kết quả đồng bộ số hiệu 4.1--4.13 theo Johnson & Wichern
-\newcounter{jwresult}
-\renewcommand{\thejwresult}{4.\arabic{jwresult}}
+% Môi trường Kết quả đánh số theo chương báo cáo
+\newcounter{jwresult}[chapter]
+\renewcommand{\thejwresult}{\thechapter.\arabic{jwresult}}
 \newenvironment{ketqua}[2][]{%
-	\setcounter{jwresult}{\numexpr#2-1\relax}\refstepcounter{jwresult}%
+	\refstepcounter{jwresult}%
 	\begin{tcolorbox}[
 		breakable, enhanced,
 		colback=fami!4!white, colframe=fami,
@@ -98,13 +98,16 @@
 		left=8pt, right=8pt, top=6pt, bottom=6pt,
 		before skip=8pt, after skip=8pt
 	]%
-	\noindent\textbf{\color{fami}Kết quả 4.#2}\if\relax\detokenize{#1}\relax\else\ \textbf{\color{fami}(#1)}\fi.\ \itshape
+	\noindent\textbf{\color{fami}Kết quả~\thejwresult}\if\relax\detokenize{#1}\relax\else\ \textbf{\color{fami}(#1)}\fi.\ \itshape
 }{%
 	\end{tcolorbox}%
 }
 
-% Môi trường Bài tập (không sinh mục riêng trong Mục lục; giữ nội dung ở outer par mode để chứa float)
+% Môi trường Bài tập đánh số theo chương báo cáo (không sinh mục riêng trong Mục lục)
+\newcounter{btcount}[chapter]
+\renewcommand{\thebtcount}{\thechapter.\arabic{btcount}}
 \newenvironment{baitap}[1]{%
+	\refstepcounter{btcount}%
 	\begin{tcolorbox}[
 		enhanced,
 		colback=fami!8!white, colframe=fami,
@@ -112,7 +115,7 @@
 		top=3pt, bottom=3pt, left=7pt, right=7pt,
 		before skip=12pt, after skip=6pt
 	]
-	\textbf{\color{fami}Bài tập #1}
+	\textbf{\color{fami}Bài tập~\thebtcount\ #1}
 	\end{tcolorbox}
 	\noindent\ignorespaces
 }{%

@@ -187,7 +187,7 @@ Khi cỡ mẫu đủ lớn so với số chiều, các giá trị $d_j^2$ đư�
 \end{enumerate}
 
 % =====================================================================
-\begin{example}[Đồ thị Chi bình phương cho bốn số đo độ cứng]\label{ex:ch5-chisq}\label{bt:425}
+\begin{example}[Đồ thị Chi bình phương cho bốn số đo độ cứng]\label{ex:ch5-chisq}
 Sử dụng đồng thời $p=4$ số đo độ cứng của $n=30$ tấm ván ở Ví dụ~\ref{ex:ch5-qqX1} \cite[Example~4.14]{JW}. Từ Bảng~\ref{tab:ch5-ex425data}, ta tính được:
 \[
     \overline{\mathbf{x}} = [1906.10,\; 1749.53,\; 1509.13,\; 1724.97]',
@@ -215,8 +215,9 @@ Các khoảng cách thỏa mãn đẳng thức $\sum_{j=1}^{30} d_j^2 = 116 = (n
 \centering
 \caption{Bốn số đo độ cứng của $30$ tấm ván \cite[Table~4.3]{JW} và bình phương khoảng cách thống kê.}
 \label{tab:ch5-ex425data}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{crrrrr@{\qquad}crrrrr}
 \toprule
 \rowcolor{fami!8} Tấm & $x_{j1}$ & $x_{j2}$ & $x_{j3}$ & $x_{j4}$ & $d_j^2$ & Tấm & $x_{j1}$ & $x_{j2}$ & $x_{j3}$ & $x_{j4}$ & $d_j^2$ \\
@@ -246,9 +247,9 @@ Sắp xếp $d_{(j)}^2$ tăng dần và đối chiếu với phân vị $\chi_4^
 \centering
 \caption{Bảng sắp xếp $d_{(j)}^2$ và đối chiếu phân vị $\chi_4^2$ lý thuyết ($n=30$, $p=4$).}
 \label{tab:ch5-ex425sorted}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{0.92}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{ccrrr@{\qquad}ccrrr}
 \toprule
 \rowcolor{fami!8} $j$ & Tấm & $d_{(j)}^2$ & $p_{(j)}$ & $q_{c,4}(p_{(j)})$ & $j$ & Tấm & $d_{(j)}^2$ & $p_{(j)}$ & $q_{c,4}(p_{(j)})$ \\

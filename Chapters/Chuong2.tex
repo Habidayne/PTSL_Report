@@ -45,7 +45,7 @@ Khi mẫu quan sát được giữ cố định, kỹ thuật chọn $\boldsymbo
 \subsection{Các biến đổi hàm hợp lý}
 
 \begin{ketqua}{9}\label{res:4.9}
-Cho $\mathbf{A}$ là ma trận đối xứng $k \times k$ và $\mathbf{x}$ là vector $k \times 1$ \cite[Result~4.9]{JW}. Khi đó:
+(\cite[Result~4.9]{JW}) Cho $\mathbf{A}$ là ma trận đối xứng $k \times k$ và $\mathbf{x}$ là vector $k \times 1$. Khi đó:
 \begin{enumerate}[label=(\alph*)]
     \item\label{res:4.9a} $\mathbf{x}'\mathbf{A}\mathbf{x} = \tr(\mathbf{x}'\mathbf{A}\mathbf{x}) = \tr(\mathbf{A}\mathbf{x}\mathbf{x}')$.
     \item\label{res:4.9b} $\tr(\mathbf{A}) = \sum_{i=1}^k \lambda_i$, trong đó $\lambda_1, \ldots, \lambda_k$ là các trị riêng của $\mathbf{A}$.
@@ -98,7 +98,7 @@ Dạng tách \eqref{eq:ch2-liktrace} cho phép tối ưu hàm hợp lý lần l�
 \label{sec:ch2-mle}
 
 \begin{ketqua}{10}\label{res:4.10}
-Cho $\mathbf{B}$ là ma trận đối xứng xác định dương cấp $p \times p$ và $b > 0$ \cites[Result~4.10]{JW}[Sec.~3.2]{Anderson}. Khi đó, với mọi $\boldsymbol{\Sigma} \succ 0$:
+(\cites[Result~4.10]{JW}[Sec.~3.2]{Anderson}) Cho $\mathbf{B}$ là ma trận đối xứng xác định dương cấp $p \times p$ và $b > 0$. Khi đó, với mọi $\boldsymbol{\Sigma} \succ 0$:
 \[
     \frac{1}{|\boldsymbol{\Sigma}|^b} \exp\left(-\frac{1}{2}\tr(\boldsymbol{\Sigma}^{-1}\mathbf{B})\right)
     \le \frac{1}{|\mathbf{B}|^b}(2b)^{pb}\exp(-bp).
@@ -135,7 +135,7 @@ Vì đạo hàm bậc hai luôn âm, $g(\eta)$ đạt cực đại duy nhất t�
 \end{proof}
 
 \begin{ketqua}{11}\label{res:4.11}
-Cho $\mathbf{X}_1, \ldots, \mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng thể chuẩn $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ với $n > p$ \cites[Result~4.11]{JW}[Theorem~3.2.1]{Anderson}. Khi đó (với xác suất $1$\footnotemark, $\widehat{\boldsymbol{\Sigma}} \succ 0$):
+(\cites[Result~4.11]{JW}[Theorem~3.2.1]{Anderson}) Cho $\mathbf{X}_1, \ldots, \mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng thể chuẩn $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ với $n > p$. Khi đó (với xác suất $1$\footnotemark, $\widehat{\boldsymbol{\Sigma}} \succ 0$):
 \[
     \widehat{\boldsymbol{\mu}} = \overline{\mathbf{X}} = \frac{1}{n}\sum_{j=1}^n \mathbf{X}_j, \qquad
     \widehat{\boldsymbol{\Sigma}} = \frac{1}{n}\sum_{j=1}^n (\mathbf{X}_j - \overline{\mathbf{X}})(\mathbf{X}_j - \overline{\mathbf{X}})' = \frac{n-1}{n}\mathbf{S}
@@ -234,7 +234,7 @@ với mọi biến cố $A$ thuộc không gian mẫu. Riêng với biến ngẫ
 với $f_T(t; \boldsymbol{\theta}) > 0$, không phụ thuộc vào $\boldsymbol{\theta}$.
 \end{definition}
 
-Trong thực hành, việc kiểm tra tính đủ trực tiếp từ phân phối có điều kiện thường phức tạp; thay vào đó, ta thường sử dụng tiêu chuẩn tương đương sau.
+Trong thực hành, việc kiểm tra tính đủ trực tiếp từ phân phối có điều kiện phức tạp; thay vào đó, ta thường sử dụng tiêu chuẩn tương đương sau.
 
 \begin{theorem}[Định lý phân rã Fisher--Neyman {\cite[Theorem~7.2.1]{Hogg}}]\label{thm:ch2-fisher}
 Thống kê $T(\mathbf{X})$ là thống kê đủ cho $\boldsymbol{\theta}$ khi và chỉ khi hàm mật độ đồng thời của mẫu phân rã được dưới dạng:
@@ -269,7 +269,7 @@ là thống kê đủ cho $(\boldsymbol{\mu}, \boldsymbol{\Sigma})$. Mặt khác
 Kết luận này phụ thuộc chặt chẽ vào giả thiết tổng thể có phân phối chuẩn nhiều chiều; đối với tổng thể không chuẩn, $(\overline{\mathbf{X}}, \mathbf{S})$ nói chung không chứa hết thông tin về phân phối \cite{JW}.
 
 % =========================================================
-\begin{baitap}{4.18 \cite[Exercise~4.18]{JW}}\label{bt:418}
+\begin{baitap}{\cite[Exercise~4.18]{JW}}\label{bt:418}
 
 Tìm các giá trị ước lượng hợp lý cực đại của vector kỳ vọng $\boldsymbol{\mu}$ và ma trận hiệp phương sai $\boldsymbol{\Sigma}$ từ mẫu:
 \[
@@ -282,14 +282,7 @@ Tìm các giá trị ước lượng hợp lý cực đại của vector kỳ v�
 \]
 trong đó mỗi hàng của $\mathbf{X}$ là chuyển vị của một vector quan sát ($n=4$, $p=2$).
 
-\noindent\textbf{Lời giải.} Các vector quan sát là:
-\[
-    \mathbf{x}_1 = \begin{bmatrix} 3 \\ 6 \end{bmatrix}, \qquad
-    \mathbf{x}_2 = \begin{bmatrix} 4 \\ 4 \end{bmatrix}, \qquad
-    \mathbf{x}_3 = \begin{bmatrix} 5 \\ 7 \end{bmatrix}, \qquad
-    \mathbf{x}_4 = \begin{bmatrix} 4 \\ 7 \end{bmatrix}.
-\]
-Theo Kết quả~\ref{res:4.11}:
+\noindent\textbf{Lời giải.} Các vector quan sát là $\mathbf{x}_1 = [3, 6]'$, $\mathbf{x}_2 = [4, 4]'$, $\mathbf{x}_3 = [5, 7]'$, $\mathbf{x}_4 = [4, 7]'$. Theo Kết quả~\ref{res:4.11}:
 \[
     \widehat{\boldsymbol{\mu}} = \overline{\mathbf{x}} = \frac{1}{4}\sum_{j=1}^4 \mathbf{x}_j = \begin{bmatrix} 4 \\ 6 \end{bmatrix}.
 \]
